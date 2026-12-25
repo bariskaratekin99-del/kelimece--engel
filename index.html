@@ -195,12 +195,18 @@ async function loadQuestionBank(){
  catch(error){console.warn("ÇENGEL+ soru bankası:",error);return null}
 }
 function dailyLevelFromBank(bank){
- const day=Math.floor(Date.now()/86400000),pool=[...bank],seed=day+20261225;
- let x=seed>>>0;for(let i=pool.length-1;i>0;i--){x=(x*1664525+1013904223)>>>0;const j=x%(i+1);[pool[i],pool[j]]=[pool[j],pool[i]]}
- const chosen=[],categories=new Set();
- for(const q of pool){if(chosen.length===5)break;if(!chosen.some(v=>v.answer===q.answer)&&(!categories.has(q.category)||chosen.length>=3)){chosen.push(q);categories.add(q.category)}}
- for(const q of pool){if(chosen.length===5)break;if(!chosen.some(v=>v.answer===q.answer))chosen.push(q)}
- return {id:"daily-"+day,title:"Günlük Mini",difficulty:"Günlük",size:9,entries:chosen.map(q=>({answer:trUpper(q.answer),clue:q.clue}))}
+ const day=Math.floor(Date.now()/86400000),baseSeed=(day+20261225)>>>0;
+ for(let attempt=0;attempt<100;attempt++){
+  const pool=[...bank];let x=(baseSeed+Math.imul(attempt+1,2654435761))>>>0;
+  for(let i=pool.length-1;i>0;i--){x=(Math.imul(x,1664525)+1013904223)>>>0;const j=x%(i+1);[pool[i],pool[j]]=[pool[j],pool[i]]}
+  const chosen=[],categories=new Set();
+  for(const q of pool){if(chosen.length===5)break;if(!chosen.some(v=>v.answer===q.answer)&&(!categories.has(q.category)||chosen.length>=3)){chosen.push(q);categories.add(q.category)}}
+  for(const q of pool){if(chosen.length===5)break;if(!chosen.some(v=>v.answer===q.answer))chosen.push(q)}
+  if(chosen.length!==5)continue;
+  const candidate={id:"daily-"+day,title:"Günlük Mini",difficulty:"Günlük",size:9,entries:chosen.map(q=>({answer:trUpper(q.answer),clue:q.clue}))};
+  try{generateLayout(candidate);return candidate}catch(error){/* Try a different deterministic set for this date. */}
+ }
+ throw new Error("Günlük bulmaca için uygun yerleşim bulunamadı");
 }
 async function startDaily(){
  const bank=await loadQuestionBank();
