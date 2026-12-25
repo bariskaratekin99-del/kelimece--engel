@@ -31,7 +31,7 @@ let crossingWords = 0;
 let totalWords = 0;
 
 for (let index = 0; index < context.WORDS.length; index++) {
-  const size = index < 10 ? 8 : 10;
+  const size = index < 10 || (index >= 30 && index < 40) ? 8 : 10;
   const entries = context.WORDS[index].map(([answer, clue]) => ({ answer, clue }));
   const level = { id: `l${index + 1}`, title: context.titles[index], size, entries };
   const layout = context.generateLayout(level);
