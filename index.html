@@ -97,7 +97,7 @@ const WORDS=[
  [["ANKARA","Türkiye'nin başkenti"],["İZMİR","Ege kıyısındaki büyük kent"],["BURSA","Uludağ'ın eteklerindeki şehir"],["VAN","Doğu Anadolu'daki gölün adıyla anılan il"],["MUĞLA","Bodrum ve Fethiye'nin bulunduğu il"]],
  [["KEDİ","Mırlayan evcil hayvan"],["KÖPEK","Sadık evcil hayvan"],["AT","Binilen güçlü memeli"],["KUŞ","Kanatlarıyla uçabilen hayvan"],["BALIK","Solungaçla nefes alan su canlısı"]],
  [["DENİZ","Tuzlu geniş su kütlesi"],["GÖL","Karalarla çevrili su birikintisi"],["IRMAK","Büyük akarsu"],["YAĞMUR","Bulutlardan düşen su damlaları"],["DALGA","Rüzgârla kabaran deniz hareketi"]],
- [["KALEM","Yazı yazma aracı"],["DEFTER","Not tutulan yapraklı eşya"],["SİLGİ","Kalem izini yok eden araç"],["ÇANTA","Eşya taşımaya yarayan kap"],["KİTAP","Basılı veya dijital eser"]],
+ [["KALEM","Yazı yazma aracı"],["DERS","Okulda öğrenilen konu veya çalışma"],["SİLGİ","Kalem izini yok eden araç"],["ÇANTA","Eşya taşımaya yarayan kap"],["KİTAP","Basılı veya dijital eser"]],
  [["GÜNEŞ","Dünyaya ışık ve ısı veren yıldız"],["GÖK","Dünya'nın üzerinde görünen boşluk"],["YILDIZ","Gece gökyüzünde parlayan gök cismi"],["BULUT","Gökyüzündeki su damlacığı topluluğu"],["GEZEGEN","Bir yıldız çevresinde dolanan gök cismi"]],
  [["FUTBOL","Ayakla oynanan takım sporu"],["KALE","Futbolda topun sokulmaya çalışıldığı yer"],["GOL","Topun kaleye girmesiyle kazanılan sayı"],["HAKEM","Oyunu kurallara göre yöneten kişi"],["FORMA","Sporcunun giydiği takım giysisi"]],
  [["MÜZİK","Seslerin ritim ve ezgiyle düzenlenmesi"],["NOTA","Müzik sesini gösteren işaret"],["ŞARKI","Sözlü müzik eseri"],["RİTİM","Seslerin düzenli vuruş akışı"],["SAZ","Telli geleneksel çalgı"]],
@@ -158,7 +158,7 @@ function generateLayout(level){
   function crossingCandidates(w){
    const out=[];
    for(let r=0;r<n;r++)for(let c=0;c<n;c++)for(const dir of ["H","V"]){
-    if((dir==="H"&&c+w.answer.length>n)||(dir==="V"&&r+w.answer.length>n))continue;
+    if((dir==="H"&&c+w.answer.length>n)||(dir==="V"&&r+w.answer.length>n)||(dir==="H"&&c===0)||(dir==="V"&&r===0))continue;
     let crossings=0,valid=true;
     for(let i=0;i<w.answer.length;i++){
      const rr=r+(dir==="V"?i:0),cc=c+(dir==="H"?i:0),cell=cells[rr][cc];
@@ -182,7 +182,7 @@ function generateLayout(level){
    }else{
     const w=remaining.shift(),free=[];
     for(let r=0;r<n;r++)for(let c=0;c<n;c++)for(const dir of ["H","V"]){
-     if((dir==="H"&&c+w.answer.length>n)||(dir==="V"&&r+w.answer.length>n))continue;
+     if((dir==="H"&&c+w.answer.length>n)||(dir==="V"&&r+w.answer.length>n)||(dir==="H"&&c===0)||(dir==="V"&&r===0))continue;
      let valid=true;
      for(let i=0;i<w.answer.length;i++){const rr=r+(dir==="V"?i:0),cc=c+(dir==="H"?i:0);if(cells[rr][cc].answer){valid=false;break}}
      if(valid)free.push({r,c,dir});
