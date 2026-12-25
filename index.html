@@ -63,13 +63,13 @@ h1{font-size:23px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;line-hei
  <section class="hero"><h1>Çengel Bulmaca</h1><div class="sub">Türkçe kelimeler, kesişen harfler ve kısa meydan okumalar. Çöz, kelimeleri kilitle, ilerlemeni kaydet.</div></section>
  <div class="profile-strip" id="homeProfile"><div class="avatar" id="homeAvatar">🦊</div><div style="flex:1;min-width:0"><b id="homeName">Misafir oyuncu</b><div class="sub" id="homeStats">Profilini oluştur ve yolculuğa başla.</div></div><button class="small" id="profileBtn">Profil</button></div><div class="modes">
   <button class="mode" id="dailyBtn"><span class="tag">GÜNLÜK</span><b>Günlük Mini</b><span>Her gün değişen mini bulmaca.</span></button>
-  <button class="mode" id="levelsBtn"><span class="tag">30 BÖLÜM</span><b>Bölümler</b><span>Kolaydan zora tematik bulmacalar.</span></button>
+  <button class="mode" id="levelsBtn"><span class="tag">60 BÖLÜM</span><b>Bölümler</b><span>Kolaydan zora tematik bulmacalar.</span></button>
   <button class="mode" id="duelBtn"><span class="tag">2 OYUNCU</span><b>Düello</b><span>Aynı cihazda sırayla yarışın.</span></button>
   <button class="mode" id="progressBtn"><span class="tag">İLERLEME</span><b>Kelime Evreni</b><span>Yıldızların, rozetlerin ve istatistiklerin.</span></button><button class="mode" id="tutorialBtn"><span class="tag">YARDIM</span><b>Nasıl oynanır?</b><span>Öğreticiyi yeniden aç.</span></button><button class="mode" id="settingsBtn"><span class="tag">TERCİHLER</span><b>Ayarlar</b><span>Tema, ses, titreşim ve kayıt.</span></button><button class="mode" id="friendsBtn"><span class="tag">SOSYAL · YEREL</span><b>Arkadaşlar</b><span>Test listeni bu cihazda oluştur.</span></button><button class="mode" id="leaderboardBtn"><span class="tag">SKOR</span><b>Liderlik</b><span>Kişisel puan kartını görüntüle.</span></button><button class="mode" id="premiumBtn"><span class="tag">ÖNİZLEME</span><b>Premium</b><span>Gelecek avantajları incele.</span></button>
  </div>
  <section class="panel"><b>Nasıl oynanır?</b><div class="sub" style="margin-top:5px">Bir harf kutusuna dokun. İpucunu üstte gör. Harfleri alttaki Türkçe klavyeyle gir. Bir kelime tamamen doğru olduğunda kilitlenir. Kesişen harfler ortak kullanılır.</div></section>
 </main>
-<section class="screen" id="profile"><div class="hero"><h1>Oyuncu profilin</h1><div class="sub">Bir takma ad ve karakter seç.</div></div><div class="panel"><b>Kullanıcı adı</b><input id="playerName" class="profile-input" maxlength="18" placeholder="Takma adını yaz"><div class="sub">2–18 karakter. Gerçek adını kullanmak zorunda değilsin.</div></div><div class="panel"><b>Karakterini seç</b><div class="avatar-options" id="avatarOptions"><button class="avatar-choice" data-avatar="🦊">🦊</button><button class="avatar-choice" data-avatar="🐼">🐼</button><button class="avatar-choice" data-avatar="🦁">🦁</button><button class="avatar-choice" data-avatar="🐸">🐸</button><button class="avatar-choice" data-avatar="🐙">🐙</button><button class="avatar-choice" data-avatar="🐧">🐧</button></div></div><button class="primary" id="saveProfile">Kaydet ve devam et</button></section><section class="screen" id="tutorial"><div class="hero"><div class="tag">KISA ÖĞRETİCİ · <span id="tutorialCount">1/3</span></div><h1 id="tutorialTitle">İpucunu oku</h1><div class="sub" id="tutorialText"></div></div><div class="tutorial-demo" id="tutorialDemo"></div><div class="panel sub" id="tutorialTip"></div><button class="primary" id="tutorialNext">Sonraki</button><button class="small" id="skipTutorial">Şimdilik geç</button></section><section class="screen" id="progress"><div class="hero"><h1>Kelime Evreni</h1><div class="sub">Her çözdüğün bölüm yeni bir yıldız yakar.</div></div><div class="panel"><div style="display:flex;justify-content:space-between"><b>Keşif ilerlemesi</b><b id="progressCount">0/30</b></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="journey-caption" id="journeyCaption">Yolculuğun başlıyor</div><div class="constellation" id="constellation" aria-label="Bölüm keşif rotası"></div><div class="journey-legend"><span>● Tamamlandı</span><span>○ Sıradaki keşif</span><span>· Kilitli</span></div></div><div class="panel"><b>Rozet koleksiyonu</b><div class="badge-list" id="badgeList"></div></div><div class="panel"><b>İstatistiklerin</b><div class="sub" id="statsText"></div><div class="progress-track" style="margin-top:12px"><div class="progress-fill" id="dailyStreakFill"></div></div><div class="sub" id="dailyStreakText" style="margin-top:7px"></div></div></section><section class="screen" id="levels"><div class="section-title">Bölüm seç</div><div class="sub">30 tematik bölüm · ilerlemen bu cihazda saklanır.</div><div id="levelList" style="display:flex;flex-direction:column;gap:7px"></div></section>
+<section class="screen" id="profile"><div class="hero"><h1>Oyuncu profilin</h1><div class="sub">Bir takma ad ve karakter seç.</div></div><div class="panel"><b>Kullanıcı adı</b><input id="playerName" class="profile-input" maxlength="18" placeholder="Takma adını yaz"><div class="sub">2–18 karakter. Gerçek adını kullanmak zorunda değilsin.</div></div><div class="panel"><b>Karakterini seç</b><div class="avatar-options" id="avatarOptions"><button class="avatar-choice" data-avatar="🦊">🦊</button><button class="avatar-choice" data-avatar="🐼">🐼</button><button class="avatar-choice" data-avatar="🦁">🦁</button><button class="avatar-choice" data-avatar="🐸">🐸</button><button class="avatar-choice" data-avatar="🐙">🐙</button><button class="avatar-choice" data-avatar="🐧">🐧</button></div></div><button class="primary" id="saveProfile">Kaydet ve devam et</button></section><section class="screen" id="tutorial"><div class="hero"><div class="tag">KISA ÖĞRETİCİ · <span id="tutorialCount">1/3</span></div><h1 id="tutorialTitle">İpucunu oku</h1><div class="sub" id="tutorialText"></div></div><div class="tutorial-demo" id="tutorialDemo"></div><div class="panel sub" id="tutorialTip"></div><button class="primary" id="tutorialNext">Sonraki</button><button class="small" id="skipTutorial">Şimdilik geç</button></section><section class="screen" id="progress"><div class="hero"><h1>Kelime Evreni</h1><div class="sub">Her çözdüğün bölüm yeni bir yıldız yakar.</div></div><div class="panel"><div style="display:flex;justify-content:space-between"><b>Keşif ilerlemesi</b><b id="progressCount">0/30</b></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="journey-caption" id="journeyCaption">Yolculuğun başlıyor</div><div class="constellation" id="constellation" aria-label="Bölüm keşif rotası"></div><div class="journey-legend"><span>● Tamamlandı</span><span>○ Sıradaki keşif</span><span>· Kilitli</span></div></div><div class="panel"><b>Rozet koleksiyonu</b><div class="badge-list" id="badgeList"></div></div><div class="panel"><b>İstatistiklerin</b><div class="sub" id="statsText"></div><div class="progress-track" style="margin-top:12px"><div class="progress-fill" id="dailyStreakFill"></div></div><div class="sub" id="dailyStreakText" style="margin-top:7px"></div></div></section><section class="screen" id="levels"><div class="section-title">Bölüm seç</div><div class="sub">60 tematik bölüm · ilerlemen bu cihazda saklanır.</div><div id="levelList" style="display:flex;flex-direction:column;gap:7px"></div></section>
 <section class="screen" id="friends"><div class="hero"><h1>Arkadaşlar</h1><div class="sub">Yerel test alanı. Eklediğin isimler yalnızca bu cihazda saklanır; gerçek davet veya çevrimiçi bağlantı kurulmaz.</div></div><div class="panel"><b>Test listene oyuncu ekle</b><input id="friendName" class="profile-input" maxlength="18" placeholder="Oyuncu adı"><button class="primary" id="addFriend" style="width:100%;margin-top:10px">Listeye ekle</button></div><div class="panel"><b>Arkadaş listen</b><div id="friendList" class="sub" style="margin-top:10px">Henüz oyuncu eklemedin.</div></div></section><section class="screen" id="leaderboard"><div class="hero"><h1>Liderlik tablosu</h1><div class="sub">Şimdilik yalnızca bu cihazdaki kişisel skorun gösterilir. Çevrimiçi sıralama ve gerçek oyuncu verileri kapalıdır.</div></div><div class="panel"><div class="tag">KİŞİSEL SKOR</div><h1 id="leaderScore" style="margin-top:8px">0 puan</h1><div class="sub" id="leaderDetails"></div></div><div class="panel"><b>Sıralama durumu</b><div class="sub" style="margin-top:6px">Çevrimiçi oyuncu listesi, arkadaşlar arası senkronizasyon ve herkese açık skor tablosu özel test aşamasından sonra eklenecek.</div></div></section><section class="screen" id="premium"><div class="hero"><h1>Premium</h1><div class="sub">Gelecek sürüm için özellik önizlemesi. Şu anda ödeme veya abonelik alınmaz.</div></div><div class="panel"><b>Planlanan avantajlar</b><div class="setting" style="margin-top:10px"><span>✨ Ek tema ve görünüm paketleri</span><span class="muted">Planlandı</span></div><div class="setting" style="margin-top:8px"><span>🧩 Ek günlük bulmaca paketleri</span><span class="muted">Planlandı</span></div><div class="setting" style="margin-top:8px"><span>📊 Gelişmiş çözüm istatistikleri</span><span class="muted">Planlandı</span></div><div class="setting" style="margin-top:8px"><span>🚫 Reklamsız deneyim</span><span class="muted">Planlandı</span></div></div><div class="panel sub">Satın alma, ödeme altyapısı ve abonelik yönetimi bu özel test sürümünde etkin değildir.</div></section><section class="screen" id="settings">
  <div class="setting"><div><b>Renk teması</b><small>Vurgu rengini kişiselleştir</small></div><div class="palette"><button data-accent="amber" style="background:#f59e0b"></button><button data-accent="teal" style="background:#0d9488"></button><button data-accent="violet" style="background:#8b5cf6"></button><button data-accent="rose" style="background:#e11d48"></button></div></div><div class="setting"><div><b>Ses efektleri</b><small>Doğru ve hatalı giriş uyarıları</small></div><button class="small" id="soundBtn">Açık</button></div>
  <div class="setting"><div><b>Titreşim</b><small>Destekleyen cihaz ve tarayıcılarda</small></div><button class="small" id="vibeBtn">Açık</button></div>
@@ -90,39 +90,1329 @@ const STORE="cengel_plus_v62";
 const trUpper=s=>String(s).toLocaleUpperCase("tr-TR").normalize("NFC");
 function localDayNumber(){const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);}
 const WORDS=[
- [["DEMLİK","Çay demlenen kap"],["KAŞIK","Yemek karıştırma aracı"],["BIÇAK","Kesici mutfak gereci"],["KASE","Çorba içilen kap"],["FIRIN","Yemek pişirme bölmesi"]],
- [["KAPI","Odaya giriş bölmesi"],["KASA","Para veya değerli eşya kutusu"],["HALI","Yere serilen dokuma"],["LAMBA","Işık veren ev eşyası"],["KOLTUK","Üzerine oturulan mobilya"]],
- [["ŞİİR","Duygu ve düşüncelerin dizelerle anlatımı"],["ROMAN","Uzun kurmaca düzyazı eseri"],["ÖYKÜ","Kısa olay anlatısı"],["UYAK","Dize sonlarındaki ses benzerliği"],["TİYATRO","Sahnede oynanmak için yazılan eser"]],
- [["DELTA","Akarsuyun denize döküldüğü birikinti ovası"],["DAĞ","Çevresine göre yüksek yer şekli"],["ÇÖL","Yağışın çok az olduğu kurak bölge"],["BOĞAZ","İki denizi bağlayan dar su yolu"],["ADA","Dört yanı suyla çevrili kara parçası"]],
- [["ELMA","Ağaçta yetişen yuvarlak meyve"],["ARMUT","Saplı, tatlı bir yaz meyvesi"],["ÜZÜM","Salkım hâlinde yetişen meyve"],["KİRAZ","Kırmızı çekirdekli yaz meyvesi"],["İNCİR","İçi çok sayıda küçük tohumlu meyve"]],
- [["ANKARA","Türkiye'nin başkenti"],["İZMİR","Ege kıyısındaki büyük kent"],["BURSA","Uludağ'ın eteklerindeki şehir"],["VAN","Doğu Anadolu'daki gölün adıyla anılan il"],["MUĞLA","Bodrum ve Fethiye'nin bulunduğu il"]],
- [["KEDİ","Mırlayan evcil hayvan"],["KÖPEK","Sadık evcil hayvan"],["AT","Binilen güçlü memeli"],["KUŞ","Kanatlarıyla uçabilen hayvan"],["BALIK","Solungaçla nefes alan su canlısı"]],
- [["DENİZ","Tuzlu geniş su kütlesi"],["GÖL","Karalarla çevrili su birikintisi"],["IRMAK","Büyük akarsu"],["YAĞMUR","Bulutlardan düşen su damlaları"],["DALGA","Rüzgârla kabaran deniz hareketi"]],
- [["KALEM","Yazı yazma aracı"],["DERS","Okulda öğrenilen konu veya çalışma"],["SİLGİ","Kalem izini yok eden araç"],["ÇANTA","Eşya taşımaya yarayan kap"],["KİTAP","Basılı veya dijital eser"]],
- [["GÜNEŞ","Dünyaya ışık ve ısı veren yıldız"],["GÖK","Dünya'nın üzerinde görünen boşluk"],["YILDIZ","Gece gökyüzünde parlayan gök cismi"],["BULUT","Gökyüzündeki su damlacığı topluluğu"],["GEZEGEN","Bir yıldız çevresinde dolanan gök cismi"]],
- [["FUTBOL","Ayakla oynanan takım sporu"],["KALE","Futbolda topun sokulmaya çalışıldığı yer"],["GOL","Topun kaleye girmesiyle kazanılan sayı"],["HAKEM","Oyunu kurallara göre yöneten kişi"],["FORMA","Sporcunun giydiği takım giysisi"]],
- [["MÜZİK","Seslerin ritim ve ezgiyle düzenlenmesi"],["NOTA","Müzik sesini gösteren işaret"],["ŞARKI","Sözlü müzik eseri"],["RİTİM","Seslerin düzenli vuruş akışı"],["SAZ","Telli geleneksel çalgı"]],
- [["SAAT","Zamanı gösteren araç"],["TAKVİM","Günleri ve ayları gösteren çizelge"],["HAFTA","Yedi günlük zaman dilimi"],["SABAH","Günün ilk bölümü"],["AY","Dünya’nın çevresinde dolanan doğal uydu"]],
- [["TREN","Ray üzerinde ilerleyen taşıt"],["GEMİ","Denizde yolcu veya yük taşıtı"],["UÇAK","Havada yolcu taşıyan araç"],["OTOBÜS","Çok sayıda yolcu taşıyan kara taşıtı"],["VAPUR","Deniz yolcu taşıtı"]],
- [["DOKTOR","Hastalıkları teşhis ve tedavi eden kişi"],["HEKİM","Doktorun diğer adı"],["HEMŞİRE","Hastaya bakım veren sağlık çalışanı"],["ECZANE","İlaç satılan sağlık işletmesi"],["İLAÇ","Hastalığın tedavisinde kullanılan madde"]],
- [["ORMAN","Ağaçlarla kaplı geniş alan"],["AĞAÇ","Gövdesi ve dalları olan bitki"],["ÇİÇEK","Bitkinin renkli üreme organı"],["TOPRAK","Bitkilerin kök saldığı yüzey"],["TOHUM","Yeni bitkiyi oluşturan yapı"]],
- [["BİLGİ","Öğrenme ve araştırmayla edinilen birikim"],["AKIL","Düşünme ve anlama yetisi"],["FİKİR","Bir konu hakkındaki düşünce"],["SORU","Yanıt bekleyen ifade"],["YANIT","Sorunun karşılığı"]],
- [["DONANIM","Bilgisayarın fiziksel parçaları"],["EKRAN","Görüntünün izlendiği yüzey"],["FARE","Bilgisayar imlecini yöneten aygıt"],["KLAVYE","Yazı yazmaya yarayan tuş takımı"],["YAZILIM","Bilgisayara ne yapacağını söyleyen programlar"]],
- [["DENKLEM","Bilinmeyen içeren matematik eşitliği"],["AÇI","İki ışının oluşturduğu açıklık"],["ÇEMBER","Düzlemde sabit noktaya eşit uzaklıktaki noktalar"],["KESİR","Bir bütünün eş parçalarından biri veya birkaçı"],["ORAN","İki çokluğun bölme yoluyla karşılaştırılması"]],
- [["ŞEF","Mutfak ekibinin başındaki aşçı"],["TAVA","Yemek kızartılan mutfak gereci"],["TENCERE","Yemek pişirmeye yarayan kap"],["UN","Tahılların öğütülmesiyle elde edilen toz"],["MAYa","Hamurun kabarmasını sağlayan canlı kültür"]],
- [["PUSULA","Yön bulmaya yarayan araç"],["HARİTA","Bir yerin kuşbakışı çizimi"],["KUZEY","Ana yönlerden biri"],["GÜNEY","Kuzeyin karşıtı olan yön"],["DOĞU","Güneşin doğduğu yön"]],
- [["MİRAS","Birinden kalan mal veya hak"],["TARİH","Geçmişteki olayları inceleyen alan"],["KALE","Savunma amacıyla yapılmış yapı"],["ANTİK","Çok eski çağlardan kalma"],["ÇAĞ","Tarihte belirli dönem"]],
- [["AKCİĞER","Solunumda görevli organ"],["KALP","Kanı vücuda pompalayan organ"],["BEYİN","Sinir sisteminin yönetim merkezi"],["KEMİK","İskeleti oluşturan sert doku"],["KAN","Damar içinde dolaşan yaşamsal sıvı"]],
- [["ENERJİ","İş yapabilme kapasitesi"],["ERİME","Katının ısı alarak sıvıya dönüşmesi"],["IŞIK","Görmeyi sağlayan enerji biçimi"],["ISI","Sıcaklıkla ilgili enerji aktarımı"],["ATOM","Maddenin temel yapı birimi"]],
- [["KÖPRÜ","İki yakayı veya yolu birleştiren yapı"],["TÜNEL","Dağın veya yerin altından geçen yol"],["YOL","Ulaşımı sağlayan geçit"],["LİMAN","Gemilerin barındığı kıyı tesisi"],["İSTASYON","Trenlerin durduğu yer"]],
- [["SİNEMA","Filmlerin gösterildiği sanat ve salon"],["OYUNCU","Bir rolü canlandıran sanatçı"],["YÖNETMEN","Filmin sanatsal üretimini yöneten kişi"],["PERDE","Sahnede veya salonda örtü"],["FİLM","Hareketli görüntülerden oluşan eser"]],
- [["ADALET","Hakkın gözetilmesi ve hukuka uygunluk"],["YASA","Devletçe konulan bağlayıcı kural"],["MAHKEME","Davaların görüldüğü yargı yeri"],["HAKİM","Mahkemede karar veren yargıç"],["DELİL","Bir iddiayı destekleyen kanıt"]],
- [["KAHVE","Kavrulmuş çekirdekten yapılan içecek"],["ÇAY","Demlenerek içilen sıcak içecek"],["KAKAO","Kakao çekirdeğinden hazırlanan sıcak içecek"],["BAL","Arıların ürettiği tatlı besin"],["EKMEK","Un ve suyla yapılan temel yiyecek"]],
- [["NEHİR","Yatağında akan büyük su"],["VADİ","Akarsuyun aşındırdığı uzun çukur alan"],["TEPE","Dağdan alçak doğal yükselti"],["OVA","Geniş ve düz tarım alanı"],["PLATO","Çevresine göre yüksek düzlüğe verilen ad"]],
- [["GÖLGE","Işığın engellenmesiyle oluşan karanlık alan"],["RENK","Işığın gözde oluşturduğu algı"],["KOKU","Koku alma duyusuyla algılanan özellik"],["DUYU","Görme, işitme ve tatma gibi algılama yetisi"],["SES","Titreşimlerin işitilebilir hâli"]]
+  [
+    [
+      "DEMLİK",
+      "Çay demlenen kap"
+    ],
+    [
+      "KAŞIK",
+      "Yemek karıştırma aracı"
+    ],
+    [
+      "BIÇAK",
+      "Kesici mutfak gereci"
+    ],
+    [
+      "KASE",
+      "Çorba içilen kap"
+    ],
+    [
+      "FIRIN",
+      "Yemek pişirme bölmesi"
+    ]
+  ],
+  [
+    [
+      "KAPI",
+      "Odaya giriş bölmesi"
+    ],
+    [
+      "KASA",
+      "Para veya değerli eşya kutusu"
+    ],
+    [
+      "HALI",
+      "Yere serilen dokuma"
+    ],
+    [
+      "LAMBA",
+      "Işık veren ev eşyası"
+    ],
+    [
+      "KOLTUK",
+      "Üzerine oturulan mobilya"
+    ]
+  ],
+  [
+    [
+      "ŞİİR",
+      "Duygu ve düşüncelerin dizelerle anlatımı"
+    ],
+    [
+      "ROMAN",
+      "Uzun kurmaca düzyazı eseri"
+    ],
+    [
+      "ÖYKÜ",
+      "Kısa olay anlatısı"
+    ],
+    [
+      "UYAK",
+      "Dize sonlarındaki ses benzerliği"
+    ],
+    [
+      "TİYATRO",
+      "Sahnede oynanmak için yazılan eser"
+    ]
+  ],
+  [
+    [
+      "DELTA",
+      "Akarsuyun denize döküldüğü birikinti ovası"
+    ],
+    [
+      "DAĞ",
+      "Çevresine göre yüksek yer şekli"
+    ],
+    [
+      "ÇÖL",
+      "Yağışın çok az olduğu kurak bölge"
+    ],
+    [
+      "BOĞAZ",
+      "İki denizi bağlayan dar su yolu"
+    ],
+    [
+      "ADA",
+      "Dört yanı suyla çevrili kara parçası"
+    ]
+  ],
+  [
+    [
+      "ELMA",
+      "Ağaçta yetişen yuvarlak meyve"
+    ],
+    [
+      "ARMUT",
+      "Saplı, tatlı bir yaz meyvesi"
+    ],
+    [
+      "ÜZÜM",
+      "Salkım hâlinde yetişen meyve"
+    ],
+    [
+      "KİRAZ",
+      "Kırmızı çekirdekli yaz meyvesi"
+    ],
+    [
+      "İNCİR",
+      "İçi çok sayıda küçük tohumlu meyve"
+    ]
+  ],
+  [
+    [
+      "ANKARA",
+      "Türkiye'nin başkenti"
+    ],
+    [
+      "İZMİR",
+      "Ege kıyısındaki büyük kent"
+    ],
+    [
+      "BURSA",
+      "Uludağ'ın eteklerindeki şehir"
+    ],
+    [
+      "VAN",
+      "Doğu Anadolu'daki gölün adıyla anılan il"
+    ],
+    [
+      "MUĞLA",
+      "Bodrum ve Fethiye'nin bulunduğu il"
+    ]
+  ],
+  [
+    [
+      "KEDİ",
+      "Mırlayan evcil hayvan"
+    ],
+    [
+      "KÖPEK",
+      "Sadık evcil hayvan"
+    ],
+    [
+      "AT",
+      "Binilen güçlü memeli"
+    ],
+    [
+      "KUŞ",
+      "Kanatlarıyla uçabilen hayvan"
+    ],
+    [
+      "BALIK",
+      "Solungaçla nefes alan su canlısı"
+    ]
+  ],
+  [
+    [
+      "DENİZ",
+      "Tuzlu geniş su kütlesi"
+    ],
+    [
+      "GÖL",
+      "Karalarla çevrili su birikintisi"
+    ],
+    [
+      "IRMAK",
+      "Büyük akarsu"
+    ],
+    [
+      "YAĞMUR",
+      "Bulutlardan düşen su damlaları"
+    ],
+    [
+      "DALGA",
+      "Rüzgârla kabaran deniz hareketi"
+    ]
+  ],
+  [
+    [
+      "KALEM",
+      "Yazı yazma aracı"
+    ],
+    [
+      "DERS",
+      "Okulda öğrenilen konu veya çalışma"
+    ],
+    [
+      "SİLGİ",
+      "Kalem izini yok eden araç"
+    ],
+    [
+      "ÇANTA",
+      "Eşya taşımaya yarayan kap"
+    ],
+    [
+      "KİTAP",
+      "Basılı veya dijital eser"
+    ]
+  ],
+  [
+    [
+      "GÜNEŞ",
+      "Dünyaya ışık ve ısı veren yıldız"
+    ],
+    [
+      "GÖK",
+      "Dünya'nın üzerinde görünen boşluk"
+    ],
+    [
+      "YILDIZ",
+      "Gece gökyüzünde parlayan gök cismi"
+    ],
+    [
+      "BULUT",
+      "Gökyüzündeki su damlacığı topluluğu"
+    ],
+    [
+      "GEZEGEN",
+      "Bir yıldız çevresinde dolanan gök cismi"
+    ]
+  ],
+  [
+    [
+      "FUTBOL",
+      "Ayakla oynanan takım sporu"
+    ],
+    [
+      "KALE",
+      "Futbolda topun sokulmaya çalışıldığı yer"
+    ],
+    [
+      "GOL",
+      "Topun kaleye girmesiyle kazanılan sayı"
+    ],
+    [
+      "HAKEM",
+      "Oyunu kurallara göre yöneten kişi"
+    ],
+    [
+      "FORMA",
+      "Sporcunun giydiği takım giysisi"
+    ]
+  ],
+  [
+    [
+      "MÜZİK",
+      "Seslerin ritim ve ezgiyle düzenlenmesi"
+    ],
+    [
+      "NOTA",
+      "Müzik sesini gösteren işaret"
+    ],
+    [
+      "ŞARKI",
+      "Sözlü müzik eseri"
+    ],
+    [
+      "RİTİM",
+      "Seslerin düzenli vuruş akışı"
+    ],
+    [
+      "SAZ",
+      "Telli geleneksel çalgı"
+    ]
+  ],
+  [
+    [
+      "SAAT",
+      "Zamanı gösteren araç"
+    ],
+    [
+      "TAKVİM",
+      "Günleri ve ayları gösteren çizelge"
+    ],
+    [
+      "HAFTA",
+      "Yedi günlük zaman dilimi"
+    ],
+    [
+      "SABAH",
+      "Günün ilk bölümü"
+    ],
+    [
+      "AY",
+      "Dünya’nın çevresinde dolanan doğal uydu"
+    ]
+  ],
+  [
+    [
+      "TREN",
+      "Ray üzerinde ilerleyen taşıt"
+    ],
+    [
+      "GEMİ",
+      "Denizde yolcu veya yük taşıtı"
+    ],
+    [
+      "UÇAK",
+      "Havada yolcu taşıyan araç"
+    ],
+    [
+      "OTOBÜS",
+      "Çok sayıda yolcu taşıyan kara taşıtı"
+    ],
+    [
+      "VAPUR",
+      "Deniz yolcu taşıtı"
+    ]
+  ],
+  [
+    [
+      "DOKTOR",
+      "Hastalıkları teşhis ve tedavi eden kişi"
+    ],
+    [
+      "HEKİM",
+      "Doktorun diğer adı"
+    ],
+    [
+      "HEMŞİRE",
+      "Hastaya bakım veren sağlık çalışanı"
+    ],
+    [
+      "ECZANE",
+      "İlaç satılan sağlık işletmesi"
+    ],
+    [
+      "İLAÇ",
+      "Hastalığın tedavisinde kullanılan madde"
+    ]
+  ],
+  [
+    [
+      "ORMAN",
+      "Ağaçlarla kaplı geniş alan"
+    ],
+    [
+      "AĞAÇ",
+      "Gövdesi ve dalları olan bitki"
+    ],
+    [
+      "ÇİÇEK",
+      "Bitkinin renkli üreme organı"
+    ],
+    [
+      "TOPRAK",
+      "Bitkilerin kök saldığı yüzey"
+    ],
+    [
+      "TOHUM",
+      "Yeni bitkiyi oluşturan yapı"
+    ]
+  ],
+  [
+    [
+      "BİLGİ",
+      "Öğrenme ve araştırmayla edinilen birikim"
+    ],
+    [
+      "AKIL",
+      "Düşünme ve anlama yetisi"
+    ],
+    [
+      "FİKİR",
+      "Bir konu hakkındaki düşünce"
+    ],
+    [
+      "SORU",
+      "Yanıt bekleyen ifade"
+    ],
+    [
+      "YANIT",
+      "Sorunun karşılığı"
+    ]
+  ],
+  [
+    [
+      "DONANIM",
+      "Bilgisayarın fiziksel parçaları"
+    ],
+    [
+      "EKRAN",
+      "Görüntünün izlendiği yüzey"
+    ],
+    [
+      "FARE",
+      "Bilgisayar imlecini yöneten aygıt"
+    ],
+    [
+      "KLAVYE",
+      "Yazı yazmaya yarayan tuş takımı"
+    ],
+    [
+      "YAZILIM",
+      "Bilgisayara ne yapacağını söyleyen programlar"
+    ]
+  ],
+  [
+    [
+      "DENKLEM",
+      "Bilinmeyen içeren matematik eşitliği"
+    ],
+    [
+      "AÇI",
+      "İki ışının oluşturduğu açıklık"
+    ],
+    [
+      "ÇEMBER",
+      "Düzlemde sabit noktaya eşit uzaklıktaki noktalar"
+    ],
+    [
+      "KESİR",
+      "Bir bütünün eş parçalarından biri veya birkaçı"
+    ],
+    [
+      "ORAN",
+      "İki çokluğun bölme yoluyla karşılaştırılması"
+    ]
+  ],
+  [
+    [
+      "ŞEF",
+      "Mutfak ekibinin başındaki aşçı"
+    ],
+    [
+      "TAVA",
+      "Yemek kızartılan mutfak gereci"
+    ],
+    [
+      "TENCERE",
+      "Yemek pişirmeye yarayan kap"
+    ],
+    [
+      "UN",
+      "Tahılların öğütülmesiyle elde edilen toz"
+    ],
+    [
+      "MAYa",
+      "Hamurun kabarmasını sağlayan canlı kültür"
+    ]
+  ],
+  [
+    [
+      "PUSULA",
+      "Yön bulmaya yarayan araç"
+    ],
+    [
+      "HARİTA",
+      "Bir yerin kuşbakışı çizimi"
+    ],
+    [
+      "KUZEY",
+      "Ana yönlerden biri"
+    ],
+    [
+      "GÜNEY",
+      "Kuzeyin karşıtı olan yön"
+    ],
+    [
+      "DOĞU",
+      "Güneşin doğduğu yön"
+    ]
+  ],
+  [
+    [
+      "MİRAS",
+      "Birinden kalan mal veya hak"
+    ],
+    [
+      "TARİH",
+      "Geçmişteki olayları inceleyen alan"
+    ],
+    [
+      "KALE",
+      "Savunma amacıyla yapılmış yapı"
+    ],
+    [
+      "ANTİK",
+      "Çok eski çağlardan kalma"
+    ],
+    [
+      "ÇAĞ",
+      "Tarihte belirli dönem"
+    ]
+  ],
+  [
+    [
+      "AKCİĞER",
+      "Solunumda görevli organ"
+    ],
+    [
+      "KALP",
+      "Kanı vücuda pompalayan organ"
+    ],
+    [
+      "BEYİN",
+      "Sinir sisteminin yönetim merkezi"
+    ],
+    [
+      "KEMİK",
+      "İskeleti oluşturan sert doku"
+    ],
+    [
+      "KAN",
+      "Damar içinde dolaşan yaşamsal sıvı"
+    ]
+  ],
+  [
+    [
+      "ENERJİ",
+      "İş yapabilme kapasitesi"
+    ],
+    [
+      "ERİME",
+      "Katının ısı alarak sıvıya dönüşmesi"
+    ],
+    [
+      "IŞIK",
+      "Görmeyi sağlayan enerji biçimi"
+    ],
+    [
+      "ISI",
+      "Sıcaklıkla ilgili enerji aktarımı"
+    ],
+    [
+      "ATOM",
+      "Maddenin temel yapı birimi"
+    ]
+  ],
+  [
+    [
+      "KÖPRÜ",
+      "İki yakayı veya yolu birleştiren yapı"
+    ],
+    [
+      "TÜNEL",
+      "Dağın veya yerin altından geçen yol"
+    ],
+    [
+      "YOL",
+      "Ulaşımı sağlayan geçit"
+    ],
+    [
+      "LİMAN",
+      "Gemilerin barındığı kıyı tesisi"
+    ],
+    [
+      "İSTASYON",
+      "Trenlerin durduğu yer"
+    ]
+  ],
+  [
+    [
+      "SİNEMA",
+      "Filmlerin gösterildiği sanat ve salon"
+    ],
+    [
+      "OYUNCU",
+      "Bir rolü canlandıran sanatçı"
+    ],
+    [
+      "YÖNETMEN",
+      "Filmin sanatsal üretimini yöneten kişi"
+    ],
+    [
+      "PERDE",
+      "Sahnede veya salonda örtü"
+    ],
+    [
+      "FİLM",
+      "Hareketli görüntülerden oluşan eser"
+    ]
+  ],
+  [
+    [
+      "ADALET",
+      "Hakkın gözetilmesi ve hukuka uygunluk"
+    ],
+    [
+      "YASA",
+      "Devletçe konulan bağlayıcı kural"
+    ],
+    [
+      "MAHKEME",
+      "Davaların görüldüğü yargı yeri"
+    ],
+    [
+      "HAKİM",
+      "Mahkemede karar veren yargıç"
+    ],
+    [
+      "DELİL",
+      "Bir iddiayı destekleyen kanıt"
+    ]
+  ],
+  [
+    [
+      "KAHVE",
+      "Kavrulmuş çekirdekten yapılan içecek"
+    ],
+    [
+      "ÇAY",
+      "Demlenerek içilen sıcak içecek"
+    ],
+    [
+      "KAKAO",
+      "Kakao çekirdeğinden hazırlanan sıcak içecek"
+    ],
+    [
+      "BAL",
+      "Arıların ürettiği tatlı besin"
+    ],
+    [
+      "EKMEK",
+      "Un ve suyla yapılan temel yiyecek"
+    ]
+  ],
+  [
+    [
+      "NEHİR",
+      "Yatağında akan büyük su"
+    ],
+    [
+      "VADİ",
+      "Akarsuyun aşındırdığı uzun çukur alan"
+    ],
+    [
+      "TEPE",
+      "Dağdan alçak doğal yükselti"
+    ],
+    [
+      "OVA",
+      "Geniş ve düz tarım alanı"
+    ],
+    [
+      "PLATO",
+      "Çevresine göre yüksek düzlüğe verilen ad"
+    ]
+  ],
+  [
+    [
+      "GÖLGE",
+      "Işığın engellenmesiyle oluşan karanlık alan"
+    ],
+    [
+      "RENK",
+      "Işığın gözde oluşturduğu algı"
+    ],
+    [
+      "KOKU",
+      "Koku alma duyusuyla algılanan özellik"
+    ],
+    [
+      "DUYU",
+      "Görme, işitme ve tatma gibi algılama yetisi"
+    ],
+    [
+      "SES",
+      "Titreşimlerin işitilebilir hâli"
+    ]
+  ],
+  [
+    [
+      "GÖMLEK",
+      "Düğmeli üst giysi"
+    ],
+    [
+      "PARDÖSÜ",
+      "Soğuk havada giyilen uzun dış giysi"
+    ],
+    [
+      "CEKET",
+      "Üst bedene giyilen dış giysi"
+    ],
+    [
+      "ETEK",
+      "Belden aşağı giyilen giysi"
+    ],
+    [
+      "ÇORAP",
+      "Ayağa giyilen giysi"
+    ]
+  ],
+  [
+    [
+      "KIRMIZI",
+      "Domatesin olgun hâlinde görülen renk"
+    ],
+    [
+      "SARI",
+      "Limonun belirgin rengi"
+    ],
+    [
+      "MAVİ",
+      "Açık gökyüzünün rengi"
+    ],
+    [
+      "BEYAZ",
+      "Karın rengi"
+    ],
+    [
+      "MOR",
+      "Kırmızı ile mavinin karışımı"
+    ]
+  ],
+  [
+    [
+      "TAVA",
+      "Yemek kızartılan mutfak gereci"
+    ],
+    [
+      "TABAK",
+      "Yemeğin servis edildiği kap"
+    ],
+    [
+      "KAŞIK",
+      "Çorba içmeye yarayan araç"
+    ],
+    [
+      "ÇATAL",
+      "Yemek yemede kullanılan dişli araç"
+    ],
+    [
+      "BARDAK",
+      "Su içilen kap"
+    ]
+  ],
+  [
+    [
+      "KURS",
+      "Belirli bir konuda eğitim verilen program"
+    ],
+    [
+      "TAHTA",
+      "Öğretmenin yazı yazdığı yüzey"
+    ],
+    [
+      "KALEM",
+      "Yazı yazma aracı"
+    ],
+    [
+      "DEFTER",
+      "Not tutulan yapraklı araç"
+    ],
+    [
+      "ÖĞRENCİ",
+      "Eğitim alan kişi"
+    ]
+  ],
+  [
+    [
+      "AŞÇI",
+      "Yemek hazırlayan meslek sahibi"
+    ],
+    [
+      "ŞOFÖR",
+      "Taşıt kullanan meslek sahibi"
+    ],
+    [
+      "DOKTOR",
+      "Hastalıkları tedavi eden kişi"
+    ],
+    [
+      "POLİS",
+      "Kamu güvenliğini sağlayan görevli"
+    ],
+    [
+      "ÇİFTÇİ",
+      "Toprağı işleyerek üretim yapan kişi"
+    ]
+  ],
+  [
+    [
+      "TENİS",
+      "Raketle oynanan spor"
+    ],
+    [
+      "YOGA",
+      "Duruş ve nefes egzersizlerine dayalı etkinlik"
+    ],
+    [
+      "KOŞU",
+      "Hızlı adımlarla yapılan spor"
+    ],
+    [
+      "GÜREŞ",
+      "İki kişinin güçle mücadele ettiği spor"
+    ],
+    [
+      "BOKS",
+      "Eldivenle yapılan dövüş sporu"
+    ]
+  ],
+  [
+    [
+      "KAPI",
+      "Bir yere giriş çıkış bölümü"
+    ],
+    [
+      "CAM",
+      "Pencerede kullanılan saydam malzeme"
+    ],
+    [
+      "DUVAR",
+      "Bir yapının dikey bölmesi"
+    ],
+    [
+      "TAVAN",
+      "Odanın üst yüzeyi"
+    ],
+    [
+      "ODA",
+      "Evin bölümlerinden biri"
+    ]
+  ],
+  [
+    [
+      "AĞAÇ",
+      "Odunsu gövdesi olan bitki"
+    ],
+    [
+      "DAL",
+      "Ağacın gövdeden ayrılan kolu"
+    ],
+    [
+      "YAPRAK",
+      "Bitkinin fotosentez yapan organı"
+    ],
+    [
+      "ÇAM",
+      "İğne yapraklı bir ağaç türü"
+    ],
+    [
+      "KAVAK",
+      "Uzun boylu bir ağaç türü"
+    ]
+  ],
+  [
+    [
+      "RÜZGAR",
+      "Havanın yatay yönde hareketi"
+    ],
+    [
+      "YAĞIŞ",
+      "Atmosferden yeryüzüne düşen su"
+    ],
+    [
+      "SİS",
+      "Yere yakın yoğun su buharı"
+    ],
+    [
+      "SICAK",
+      "Yüksek ısıya sahip olma durumu"
+    ],
+    [
+      "SOĞUK",
+      "Düşük sıcaklık durumu"
+    ]
+  ],
+  [
+    [
+      "SAZ",
+      "Telli geleneksel çalgı"
+    ],
+    [
+      "NOTA",
+      "Müzik sesini gösteren işaret"
+    ],
+    [
+      "ŞARKI",
+      "Sözlü müzik eseri"
+    ],
+    [
+      "KEMAN",
+      "Yayla çalınan telli çalgı"
+    ],
+    [
+      "DAVUL",
+      "Vurmalı çalgı"
+    ]
+  ],
+  [
+    [
+      "MESAJ",
+      "İletilmek istenen kısa bilgi"
+    ],
+    [
+      "TELEFON",
+      "Uzaktan sesli iletişim aracı"
+    ],
+    [
+      "EPOSTA",
+      "Elektronik mektup"
+    ],
+    [
+      "MEKTUP",
+      "Yazılı ileti gönderisi"
+    ],
+    [
+      "ARAMA",
+      "Telefonla iletişim kurma eylemi"
+    ]
+  ],
+  [
+    [
+      "NABIZ",
+      "Kalp atışının damarda hissedilen ritmi"
+    ],
+    [
+      "ATEŞ",
+      "Vücut sıcaklığının yükselmesi"
+    ],
+    [
+      "AĞRI",
+      "Bedende hissedilen rahatsızlık"
+    ],
+    [
+      "İLAÇ",
+      "Tedavide kullanılan madde"
+    ],
+    [
+      "MUAYENE",
+      "Sağlık kontrolü için yapılan inceleme"
+    ]
+  ],
+  [
+    [
+      "GÜVERTE",
+      "Geminin üzerinde yürünülen açık bölümü"
+    ],
+    [
+      "LİMAN",
+      "Gemilerin barındığı kıyı tesisi"
+    ],
+    [
+      "YELKEN",
+      "Rüzgârla dolarak tekneyi ilerleten bez"
+    ],
+    [
+      "KAPTAN",
+      "Gemiyi yöneten kişi"
+    ],
+    [
+      "DÜMEN",
+      "Geminin yönünü değiştiren düzenek"
+    ]
+  ],
+  [
+    [
+      "MADDE",
+      "Kütlesi ve hacmi olan şey"
+    ],
+    [
+      "ATOM",
+      "Maddenin temel yapı birimi"
+    ],
+    [
+      "ENERJİ",
+      "İş yapabilme kapasitesi"
+    ],
+    [
+      "KÜTLE",
+      "Maddenin değişmeyen miktarı"
+    ],
+    [
+      "İZOTOP",
+      "Proton sayısı aynı nötron sayısı farklı atom türü"
+    ]
+  ],
+  [
+    [
+      "SANAT",
+      "Yaratıcılığın estetik biçimde ifadesi"
+    ],
+    [
+      "RESİM",
+      "Boyayla veya çizgiyle oluşturulan eser"
+    ],
+    [
+      "HEYKEL",
+      "Üç boyutlu sanat eseri"
+    ],
+    [
+      "SERGİ",
+      "Sanat eserlerinin topluca sunulduğu etkinlik"
+    ],
+    [
+      "TUVAL",
+      "Üzerine resim yapılan bez yüzey"
+    ]
+  ],
+  [
+    [
+      "SANİYE",
+      "Dakikanın altmışta biri"
+    ],
+    [
+      "DAKİKA",
+      "Altmış saniyelik zaman birimi"
+    ],
+    [
+      "SAAT",
+      "Zamanı gösteren araç veya birim"
+    ],
+    [
+      "TAKVİM",
+      "Gün ve ayları gösteren çizelge"
+    ],
+    [
+      "SÜRE",
+      "Bir işin devam ettiği zaman"
+    ]
+  ],
+  [
+    [
+      "CADDE",
+      "Şehirdeki geniş ana yol"
+    ],
+    [
+      "SOKAK",
+      "Binalar arasındaki daha dar yol"
+    ],
+    [
+      "MEYDAN",
+      "Şehirdeki geniş açık alan"
+    ],
+    [
+      "KÖPRÜ",
+      "İki yakayı birbirine bağlayan yapı"
+    ],
+    [
+      "PARK",
+      "Halkın dinlenmesi için ayrılan yeşil alan"
+    ]
+  ],
+  [
+    [
+      "PARA",
+      "Alışverişte kullanılan değişim aracı"
+    ],
+    [
+      "KREDİ",
+      "Geri ödenmek üzere alınan finansman"
+    ],
+    [
+      "BORÇ",
+      "Geri verilmesi gereken para"
+    ],
+    [
+      "FAİZ",
+      "Paranın kullanım bedeli"
+    ],
+    [
+      "HESAP",
+      "Gelir ve gider kaydı veya banka hesabı"
+    ]
+  ],
+  [
+    [
+      "TARLA",
+      "Tarım yapılan geniş arazi"
+    ],
+    [
+      "EKİM",
+      "Tohumun toprağa bırakılması işi"
+    ],
+    [
+      "HASAT",
+      "Olgunlaşan ürünün toplanması"
+    ],
+    [
+      "TOHUM",
+      "Yeni bitkinin oluşmasını sağlayan yapı"
+    ],
+    [
+      "SULAMA",
+      "Toprağa kontrollü su verme işlemi"
+    ]
+  ],
+  [
+    [
+      "YASA",
+      "Devletçe konulan bağlayıcı kural"
+    ],
+    [
+      "HAKİM",
+      "Mahkemede karar veren yargıç"
+    ],
+    [
+      "DAVA",
+      "Mahkemeye taşınan hukuki uyuşmazlık"
+    ],
+    [
+      "CEZA",
+      "Kurala aykırılığın hukuki karşılığı"
+    ],
+    [
+      "SAVCI",
+      "Kamu adına soruşturma ve iddia görevini yürüten kişi"
+    ]
+  ],
+  [
+    [
+      "GALAKSİ",
+      "Yıldız, gaz ve tozdan oluşan büyük sistem"
+    ],
+    [
+      "YILDIZ",
+      "Kendi ışığını üreten gök cismi"
+    ],
+    [
+      "GEZEGEN",
+      "Bir yıldız çevresinde dolanan gök cismi"
+    ],
+    [
+      "YÖRÜNGE",
+      "Bir gök cisminin izlediği yol"
+    ],
+    [
+      "UZAY",
+      "Dünya atmosferinin ötesindeki geniş boşluk"
+    ]
+  ],
+  [
+    [
+      "KAYAÇ",
+      "Minerallerden oluşan doğal katı kütle"
+    ],
+    [
+      "MİNERAL",
+      "Doğada bulunan belirli kimyasal yapılı madde"
+    ],
+    [
+      "FAY",
+      "Yer kabuğundaki kırık ve hareket düzlemi"
+    ],
+    [
+      "MAGMA",
+      "Yer altındaki erimiş kayaç karışımı"
+    ],
+    [
+      "KATMAN",
+      "Üst üste duran tabakalardan her biri"
+    ]
+  ],
+  [
+    [
+      "POLİNOM",
+      "Değişken ve katsayılardan oluşan cebirsel ifade"
+    ],
+    [
+      "FONKSİYON",
+      "Her girdiye tek çıktı eşleyen bağıntı"
+    ],
+    [
+      "KÜMELER",
+      "Ortak özellikli nesnelerin matematiksel topluluğu"
+    ],
+    [
+      "İŞLEM",
+      "Sayılar üzerinde uygulanan matematiksel adım"
+    ],
+    [
+      "SONUÇ",
+      "Bir işlemin ulaştığı nihai değer"
+    ]
+  ],
+  [
+    [
+      "KULLANICI",
+      "Bir sistemi veya ürünü kullanan kişi"
+    ],
+    [
+      "YAZILIM",
+      "Bilgisayara görev veren programlar bütünü"
+    ],
+    [
+      "DONANIM",
+      "Bilgisayarın fiziksel parçaları"
+    ],
+    [
+      "AĞLAR",
+      "Birbirine bağlı iletişim sistemleri"
+    ],
+    [
+      "KODLAMA",
+      "Bilgisayara komut yazma süreci"
+    ]
+  ],
+  [
+    [
+      "SÖZCÜK",
+      "Anlam taşıyan dil birimi"
+    ],
+    [
+      "EKLEME",
+      "Bir sözcüğe dil bilgisel parça katma"
+    ],
+    [
+      "HECE",
+      "Tek solukta söylenen ses birimi"
+    ],
+    [
+      "SESLİ",
+      "Ünlü harfleri niteleyen terim"
+    ],
+    [
+      "ÜNSÜZ",
+      "Tek başına hece kuramayan harf türü"
+    ]
+  ],
+  [
+    [
+      "ANLATI",
+      "Olayların sözlü veya yazılı aktarımı"
+    ],
+    [
+      "KARAKTER",
+      "Eserdeki kişi veya kişilik özelliği"
+    ],
+    [
+      "KURGU",
+      "Olayların tasarlanıp düzenlenmesi"
+    ],
+    [
+      "BETİMLEME",
+      "Bir varlığı ayrıntılarıyla anlatma"
+    ],
+    [
+      "ÜSLUP",
+      "Yazarın kendine özgü anlatım biçimi"
+    ]
+  ],
+  [
+    [
+      "EKOSİSTEM",
+      "Canlılar ve çevrelerinin oluşturduğu bütün"
+    ],
+    [
+      "BİYOÇEŞİT",
+      "Bir bölgedeki canlı türlerinin çeşitliliği"
+    ],
+    [
+      "HABİTAT",
+      "Bir canlının doğal yaşam alanı"
+    ],
+    [
+      "TÜRLER",
+      "Benzer özellikli canlı grupları"
+    ],
+    [
+      "BESİN",
+      "Canlıların enerji ve yapı için kullandığı madde"
+    ]
+  ],
+  [
+    [
+      "DAMAR",
+      "Kanı taşıyan boru biçimli yapı"
+    ],
+    [
+      "KASLAR",
+      "Hareketi sağlayan kas dokuları"
+    ],
+    [
+      "ORGAN",
+      "Belirli görevi olan vücut yapısı"
+    ],
+    [
+      "SİNİR",
+      "Uyarıları taşıyan sinir sistemi yapısı"
+    ],
+    [
+      "DOKU",
+      "Benzer hücrelerin oluşturduğu yapı"
+    ]
+  ],
+  [
+    [
+      "VARLIK",
+      "Var olan her şeyin genel adı"
+    ],
+    [
+      "BİLİNÇ",
+      "Kişinin kendisinin ve çevresinin farkında olması"
+    ],
+    [
+      "ETİK",
+      "Ahlaki ilkeleri inceleyen alan"
+    ],
+    [
+      "AHLAK",
+      "Toplumda benimsenen davranış kuralları"
+    ],
+    [
+      "DÜŞÜNCE",
+      "Zihinde oluşan fikir veya kavram"
+    ]
+  ],
+  [
+    [
+      "ENFLASYON",
+      "Genel fiyat düzeyinin sürekli yükselmesi"
+    ],
+    [
+      "İSTİHDAM",
+      "Çalışma çağındaki kişilerin işte bulunması"
+    ],
+    [
+      "BÜTÇE",
+      "Gelir ve gider planı"
+    ],
+    [
+      "PİYASA",
+      "Alıcı ve satıcıların buluştuğu ekonomik ortam"
+    ],
+    [
+      "VERGİ",
+      "Kamu giderleri için alınan zorunlu ödeme"
+    ]
+  ]
 ];
-const titles=["Mutfak","Ev Eşyaları","Edebiyat","Coğrafya","Meyveler","Şehirler","Hayvanlar","Sular","Okul","Gökyüzü","Futbol","Müzik","Zaman","Ulaşım","Sağlık","Doğa","Düşünce","Teknoloji","Matematik","Mutfak Ustalığı","Yönler","Tarih","İnsan Vücudu","Fizik","Ulaşım Yapıları","Sinema","Hukuk","İçecekler","Yeryüzü","Duyular"];
-const levels=WORDS.map((set,i)=>({id:"l"+(i+1),title:titles[i],difficulty:i<10?"Kolay":i<20?"Orta":"Zor",size:i<10?8:10,entries:set.map(([a,c])=>({answer:trUpper(a),clue:c}))}));
+const titles=["Mutfak","Ev Eşyaları","Edebiyat","Coğrafya","Meyveler","Şehirler","Hayvanlar","Sular","Okul","Gökyüzü","Futbol","Müzik","Zaman","Ulaşım","Sağlık","Doğa","Düşünce","Teknoloji","Matematik","Mutfak Ustalığı","Yönler","Tarih","İnsan Vücudu","Fizik","Ulaşım Yapıları","Sinema","Hukuk","İçecekler","Yeryüzü","Duyular","Giyim","Renkler","Mutfak Araçları","Okul Yaşamı","Meslekler","Spor Dalları","Ev Bölümleri","Ağaçlar","Hava Olayları","Çalgılar","İletişim","Sağlık Terimleri","Denizcilik","Maddenin Yapısı","Görsel Sanatlar","Zaman Ölçüleri","Kent Yaşamı","Finans","Tarım","Hukuk","Astronomi","Jeoloji","Matematik Kavramları","Dijital Dünya","Dil Bilgisi","Edebiyat Terimleri","Ekoloji","Anatomi","Felsefe","Ekonomi"];
+const levels=WORDS.map((set,i)=>{const difficulty=(i<10||(i>=30&&i<40))?"Kolay":((i>=10&&i<20)||(i>=40&&i<50))?"Orta":"Zor";const size=(i<10||(i>=30&&i<40))?8:10;return {id:"l"+(i+1),title:titles[i],difficulty,size,entries:set.map(([a,c])=>({answer:trUpper(a),clue:c}))};});
 let state={theme:"dark",accent:"amber",sound:true,vibe:true,completed:{},stats:{gamesStarted:0,wordsSolved:0,hintsUsed:0},playerName:"",avatar:"🦊",onboarded:false,tutorialDone:false};
 try{const v=JSON.parse(localStorage.getItem(STORE)||"null");if(v)state={...state,...v}}catch(e){}
 state.stats={gamesStarted:0,wordsSolved:0,hintsUsed:0,...(state.stats||{})};state.friends=Array.isArray(state.friends)?state.friends:[];
@@ -265,7 +1555,7 @@ const tutorialSteps=[["İpucunu oku","Her kelimenin başlangıcında bir ipucu b
 function renderTutorial(){const t=tutorialSteps[tutorialStep];$("tutorialCount").textContent=(tutorialStep+1)+"/3";$("tutorialTitle").textContent=t[0];$("tutorialText").textContent=t[1];$("tutorialDemo").textContent=t[2];$("tutorialTip").textContent=t[3];$("tutorialNext").textContent=tutorialStep===2?"Oyuna başla":"Sonraki"}
 function showTutorial(){tutorialStep=0;renderTutorial();$("headerTitle").textContent="Öğretici";screen("tutorial")}
 function finishTutorial(){state.tutorialDone=true;persist();$("headerTitle").textContent="ÇENGEL+";screen("home")}
-function renderProgress(){const done=levels.filter(l=>!!state.completed[l.id]).length,dailyDone=Number(state.dailyCompletions||0),streak=Number(state.dailyStreak||0),best=Object.values(state.bestTimes||{}).filter(Number.isFinite).sort((a,b)=>a-b)[0],bestLabel=best===undefined?"—":Math.floor(best/60)+":"+String(best%60).padStart(2,"0");$("progressCount").textContent=done+"/30";$("progressFill").style.width=(done/30*100)+"%";$("journeyCaption").textContent=done===30?"Tüm yıldızlar senin. Kelime ustası oldun!":done+" bölüm tamamlandı · Sıradaki hedef: "+(done+1)+". bölüm";$("constellation").innerHTML="";levels.forEach((l,i)=>{const complete=!!state.completed[l.id],next=!complete&&levels.slice(0,i).every(x=>state.completed[x.id]),b=document.createElement("button");b.className="star-node"+(complete?" done":next?" next":"");b.style.gridRow=String(Math.floor(i/3)+1);const col=i%3;b.style.gridColumn=String(Math.floor(i/3)%2===0?col+1:3-col);b.innerHTML=(complete?"★":String(i+1))+(next?'<small>▶</small>':"");b.title=l.title+(complete?" · Tamamlandı":next?" · Sıradaki keşif":" · Önceki bölümü tamamla");b.setAttribute("aria-label",l.title+(complete?" tamamlandı":next?" sıradaki bölüm":" kilitli"));b.disabled=!complete&&!next;b.onclick=()=>{if(complete||next)start(l)};$("constellation").appendChild(b)});const badges=[["🌱","İlk Adım",done>=1],["⭐","Beş Yıldız",done>=5],["🏅","On Bölüm",done>=10],["🏆","Usta Çözücü",done>=20],["👑","Kelime Efsanesi",done>=30],["🔥","Günlük Kaşif",!!state.completed["daily-"+localDayNumber()]]];$("badgeList").innerHTML=badges.map(x=>'<div class="badge-item '+(x[2]?"earned":"")+'"><strong>'+(x[2]?x[0]:"🔒")+'</strong>'+x[1]+'</div>').join("");$("statsText").textContent=done+" / 30 bölüm · "+state.stats.wordsSolved+" kelime çözüldü · "+state.stats.gamesStarted+" oyun başlatıldı · "+state.stats.hintsUsed+" harf ipucu kullanıldı · "+dailyDone+" günlük bulmaca tamamlandı · En hızlı çözüm: "+bestLabel+".";$("dailyStreakFill").style.width=Math.min(100,streak/7*100)+"%";$("dailyStreakText").textContent="Günlük seri: "+streak+" gün · 7 günlük hedefe "+Math.min(streak,7)+"/7"}
+function renderProgress(){const done=levels.filter(l=>!!state.completed[l.id]).length,dailyDone=Number(state.dailyCompletions||0),streak=Number(state.dailyStreak||0),best=Object.values(state.bestTimes||{}).filter(Number.isFinite).sort((a,b)=>a-b)[0],bestLabel=best===undefined?"—":Math.floor(best/60)+":"+String(best%60).padStart(2,"0");$("progressCount").textContent=done+"/"+levels.length;$("progressFill").style.width=(done/levels.length*100)+"%";$("journeyCaption").textContent=done===levels.length?"Tüm yıldızlar senin. Kelime ustası oldun!":done+" bölüm tamamlandı · Sıradaki hedef: "+(done+1)+". bölüm";$("constellation").innerHTML="";levels.forEach((l,i)=>{const complete=!!state.completed[l.id],next=!complete&&levels.slice(0,i).every(x=>state.completed[x.id]),b=document.createElement("button");b.className="star-node"+(complete?" done":next?" next":"");b.style.gridRow=String(Math.floor(i/3)+1);const col=i%3;b.style.gridColumn=String(Math.floor(i/3)%2===0?col+1:3-col);b.innerHTML=(complete?"★":String(i+1))+(next?'<small>▶</small>':"");b.title=l.title+(complete?" · Tamamlandı":next?" · Sıradaki keşif":" · Önceki bölümü tamamla");b.setAttribute("aria-label",l.title+(complete?" tamamlandı":next?" sıradaki bölüm":" kilitli"));b.disabled=!complete&&!next;b.onclick=()=>{if(complete||next)start(l)};$("constellation").appendChild(b)});const badges=[["🌱","İlk Adım",done>=1],["⭐","Beş Yıldız",done>=5],["🏅","On Bölüm",done>=10],["🏆","Usta Çözücü",done>=20],["👑","Kelime Efsanesi",done>=60],["🔥","Günlük Kaşif",!!state.completed["daily-"+localDayNumber()]]];$("badgeList").innerHTML=badges.map(x=>'<div class="badge-item '+(x[2]?"earned":"")+'"><strong>'+(x[2]?x[0]:"🔒")+'</strong>'+x[1]+'</div>').join("");$("statsText").textContent=done+" / 30 bölüm · "+state.stats.wordsSolved+" kelime çözüldü · "+state.stats.gamesStarted+" oyun başlatıldı · "+state.stats.hintsUsed+" harf ipucu kullanıldı · "+dailyDone+" günlük bulmaca tamamlandı · En hızlı çözüm: "+bestLabel+".";$("dailyStreakFill").style.width=Math.min(100,streak/7*100)+"%";$("dailyStreakText").textContent="Günlük seri: "+streak+" gün · 7 günlük hedefe "+Math.min(streak,7)+"/7"}
 function start(level,duelMode=false){duel=duelMode;turn=1;scores=[0,0];gameFinished=false;startedAt=Date.now();state.stats.gamesStarted++;persist();build(level);$("headerTitle").textContent=level.title;screen("game");render()}
 function renderLevels(){$("levelList").innerHTML="";levels.forEach((l,i)=>{let b=document.createElement("button");b.className="level";b.innerHTML=`<span><b>${String(i+1).padStart(2,"0")}. ${l.title}</b><small>${l.difficulty} · ${l.size}×${l.size}</small></span><b>${state.completed[l.id]?"✓":"Oyna →"}</b>`;b.addEventListener("click",()=>start(l));$("levelList").appendChild(b)})}
 let questionBank=null;
