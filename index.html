@@ -187,10 +187,28 @@ function step(delta){let w=activeWord(),idx=w?current.words.findIndex(x=>x.id===
 function keyboard(){const rows=[["Q","W","E","R","T","Y","U","I","O","P","Ğ","Ü"],["A","S","D","F","G","H","J","K","L","Ş","İ"],["ENTER","Z","X","C","V","B","N","M","Ö","Ç","⌫"]];$("keyboard").innerHTML="";rows.forEach(row=>{let div=document.createElement("div");div.className="krow";row.forEach(k=>{let b=document.createElement("button");b.type="button";b.className="key"+(["ENTER","⌫"].includes(k)?" wide":"")+(k==="ENTER"?" enter":"");b.textContent=k==="ENTER"?"↵":k;b.addEventListener("click",()=>enterLetter(k));div.appendChild(b)});$("keyboard").appendChild(div)})}
 function start(level,duelMode=false){duel=duelMode;turn=1;scores=[0,0];build(level);$("headerTitle").textContent=level.title;screen("game");render()}
 function renderLevels(){$("levelList").innerHTML="";levels.forEach((l,i)=>{let b=document.createElement("button");b.className="level";b.innerHTML=`<span><b>${String(i+1).padStart(2,"0")}. ${l.title}</b><small>${l.difficulty} · ${l.size}×${l.size}</small></span><b>${state.completed[l.id]?"✓":"Oyna →"}</b>`;b.addEventListener("click",()=>start(l));$("levelList").appendChild(b)})}
-function dailyLevel(){let day=Math.floor(Date.now()/86400000);return levels[day%10]}
+let questionBank=null;
+async function loadQuestionBank(){
+ if(questionBank)return questionBank;
+ try{const response=await fetch("./data/question-bank.v1.json",{cache:"no-cache"});if(!response.ok)throw new Error("Soru bankası yüklenemedi");const data=await response.json();if(!Array.isArray(data.questions)||!data.questions.length)throw new Error("Soru bankası boş");questionBank=data.questions.filter(q=>q&&q.answer&&q.clue&&Array.from(q.answer).length<=9);if(!questionBank.length)throw new Error("Kullanılabilir soru bulunamadı");return questionBank}
+ catch(error){console.warn("ÇENGEL+ soru bankası:",error);return null}
+}
+function dailyLevelFromBank(bank){
+ const day=Math.floor(Date.now()/86400000),pool=[...bank],seed=day+20261225;
+ let x=seed>>>0;for(let i=pool.length-1;i>0;i--){x=(x*1664525+1013904223)>>>0;const j=x%(i+1);[pool[i],pool[j]]=[pool[j],pool[i]]}
+ const chosen=[],categories=new Set();
+ for(const q of pool){if(chosen.length===5)break;if(!chosen.some(v=>v.answer===q.answer)&&(!categories.has(q.category)||chosen.length>=3)){chosen.push(q);categories.add(q.category)}}
+ for(const q of pool){if(chosen.length===5)break;if(!chosen.some(v=>v.answer===q.answer))chosen.push(q)}
+ return {id:"daily-"+day,title:"Günlük Mini",difficulty:"Günlük",size:9,entries:chosen.map(q=>({answer:trUpper(q.answer),clue:q.clue}))}
+}
+async function startDaily(){
+ const bank=await loadQuestionBank();
+ if(bank){try{start(dailyLevelFromBank(bank));return}catch(error){console.error("Günlük bulmaca üretilemedi:",error)}}
+ const day=Math.floor(Date.now()/86400000);start(levels[day%10]);toast("Çevrimdışı yedek bulmaca açıldı.")
+}
 $("homeBtn").onclick=()=>{$("headerTitle").textContent="ÇENGEL+";screen("home")};
 $("themeBtn").onclick=()=>{state.theme=state.theme==="dark"?"light":"dark";theme();persist()};
-$("dailyBtn").onclick=()=>start(dailyLevel());
+$("dailyBtn").onclick=()=>startDaily();
 $("levelsBtn").onclick=()=>{renderLevels();$("headerTitle").textContent="Bölümler";screen("levels")};
 $("duelBtn").onclick=()=>start(levels[1],true);
 $("settingsBtn").onclick=()=>{$("headerTitle").textContent="Ayarlar";screen("settings")};
