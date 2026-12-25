@@ -125,7 +125,7 @@ const levels=WORDS.map((set,i)=>({id:"l"+(i+1),title:titles[i],difficulty:i<10?"
 let state={theme:"dark",accent:"amber",sound:true,vibe:true,completed:{},stats:{gamesStarted:0,wordsSolved:0,hintsUsed:0},playerName:"",avatar:"🦊",onboarded:false,tutorialDone:false};
 try{const v=JSON.parse(localStorage.getItem(STORE)||"null");if(v)state={...state,...v}}catch(e){}
 state.stats={gamesStarted:0,wordsSolved:0,hintsUsed:0,...(state.stats||{})};
-let current=null,board=[],selected={r:0,c:0,dir:"H"},duel=false,turn=1,scores=[0,0],audio=null,toastTimer=null,clueChoice=0,startedAt=0;
+let current=null,board=[],selected={r:0,c:0,dir:"H"},duel=false,turn=1,scores=[0,0],audio=null,toastTimer=null,clueChoice=0,startedAt=0,gameFinished=false;
 const $=id=>document.getElementById(id);
 function persist(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){}}
 function toast(s){$("toast").textContent=s;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),1600)}
@@ -230,7 +230,9 @@ function moveNextCell(){const w=activeWord();if(!w)return;const cells=cellsFor(w
 function verifyWord(w,quiet=false){const coords=cellsFor(w),all=coords.every(([r,c])=>board[r][c].value),correct=coords.every(([r,c],i)=>board[r][c].value===w.answer[i]);if(!all)return false;if(correct){const fresh=coords.some(([r,c])=>!board[r][c].locked);coords.forEach(([r,c])=>board[r][c].locked=true);if(fresh){state.stats.wordsSolved++;persist();feedback(true);if(duel)scores[turn-1]+=10;if(!quiet)toast("Doğru! Kelime kilitlendi.")}checkComplete();return true}else{if(!quiet){feedback(false);toast("Bu kelimede hatalı harf var.")}return false}}
 function checkComplete(){
  const complete=current.words.every(w=>cellsFor(w).every(([r,c],i)=>board[r][c].value===w.answer[i]));
- if(!complete)return;
+ if(!complete||gameFinished)return;
+ gameFinished=true;
+ if(duel){toast(scores[0]===scores[1]?"Düello berabere!":`Kazanan: Oyuncu ${scores[0]>scores[1]?1:2}`);return;}
  const id=current.id,firstCompletion=!state.completed[id],elapsed=Math.max(1,Math.round((Date.now()-(startedAt||Date.now()))/1000));
  state.bestTimes=state.bestTimes||{};
  const isNewRecord=!state.bestTimes[id]||elapsed<state.bestTimes[id];
@@ -245,13 +247,12 @@ function checkComplete(){
   }
   persist();
   toast("Bölüm tamamlandı!");
-  setTimeout(()=>{if(duel)toast(scores[0]===scores[1]?"Düello berabere!":`Kazanan: Oyuncu ${scores[0]>scores[1]?1:2}`)},500);
  }else if(isNewRecord){
   persist();
   toast("Yeni kişisel rekor!");
  }
 }
-function enterLetter(k){let x=board[selected.r]?.[selected.c];if(!x||!x.answer)return;if(k==="⌫"){if(!x.locked)x.value="";render();return}if(k==="ENTER"){const w=activeWord();if(w)verifyWord(w);if(duel){turn=turn===1?2:1}step(1);return}if(x.locked){moveNextCell();render();return}x.value=trUpper(k);const w=activeWord();if(w)verifyWord(w,true);moveNextCell();render()}
+function enterLetter(k){if(gameFinished)return;let x=board[selected.r]?.[selected.c];if(!x||!x.answer)return;if(k==="⌫"){if(!x.locked)x.value="";render();return}if(k==="ENTER"){const w=activeWord();if(w)verifyWord(w);if(duel){turn=turn===1?2:1}step(1);return}if(x.locked){moveNextCell();render();return}x.value=trUpper(k);const w=activeWord();if(w)verifyWord(w,true);moveNextCell();render()}
 function step(delta){let w=activeWord(),idx=w?current.words.findIndex(x=>x.id===w.id):0;for(let k=1;k<=current.words.length;k++){let next=current.words[(idx+delta*k+current.words.length*2)%current.words.length];let coords=cellsFor(next);if(coords.some(([r,c])=>!board[r][c].locked)){selected={r:next.r,c:next.c,dir:next.dir};render();return}}selected={r:current.words[0].r,c:current.words[0].c,dir:current.words[0].dir};render()}
 function keyboard(){const rows=[["Q","W","E","R","T","Y","U","I","O","P","Ğ","Ü"],["A","S","D","F","G","H","J","K","L","Ş","İ"],["ENTER","Z","X","C","V","B","N","M","Ö","Ç","⌫"]];$("keyboard").innerHTML="";rows.forEach(row=>{let div=document.createElement("div");div.className="krow";row.forEach(k=>{let b=document.createElement("button");b.type="button";b.className="key"+(["ENTER","⌫"].includes(k)?" wide":"")+(k==="ENTER"?" enter":"");b.textContent=k==="ENTER"?"↵":k;b.addEventListener("click",()=>enterLetter(k));div.appendChild(b)});$("keyboard").appendChild(div)})}
 function refreshHome(){const done=levels.filter(l=>!!state.completed[l.id]).length;$("homeName").textContent=state.playerName||"Misafir oyuncu";$("homeAvatar").textContent=state.avatar||"🦊";$("homeStats").textContent=done+" bölüm tamamlandı · "+(state.playerName?"Oyuncu profili":"Profilini oluştur")}
@@ -262,7 +263,7 @@ function renderTutorial(){const t=tutorialSteps[tutorialStep];$("tutorialCount")
 function showTutorial(){tutorialStep=0;renderTutorial();$("headerTitle").textContent="Öğretici";screen("tutorial")}
 function finishTutorial(){state.tutorialDone=true;persist();$("headerTitle").textContent="ÇENGEL+";screen("home")}
 function renderProgress(){const done=levels.filter(l=>!!state.completed[l.id]).length,dailyDone=Number(state.dailyCompletions||0),streak=Number(state.dailyStreak||0),best=Object.values(state.bestTimes||{}).filter(Number.isFinite).sort((a,b)=>a-b)[0],bestLabel=best===undefined?"—":Math.floor(best/60)+":"+String(best%60).padStart(2,"0");$("progressCount").textContent=done+"/30";$("progressFill").style.width=(done/30*100)+"%";$("journeyCaption").textContent=done===30?"Tüm yıldızlar senin. Kelime ustası oldun!":done+" bölüm tamamlandı · Sıradaki hedef: "+(done+1)+". bölüm";$("constellation").innerHTML="";levels.forEach((l,i)=>{const complete=!!state.completed[l.id],next=!complete&&levels.slice(0,i).every(x=>state.completed[x.id]),b=document.createElement("button");b.className="star-node"+(complete?" done":next?" next":"");b.style.gridRow=String(Math.floor(i/3)+1);const col=i%3;b.style.gridColumn=String(Math.floor(i/3)%2===0?col+1:3-col);b.innerHTML=(complete?"★":String(i+1))+(next?'<small>▶</small>':"");b.title=l.title+(complete?" · Tamamlandı":next?" · Sıradaki keşif":" · Önceki bölümü tamamla");b.setAttribute("aria-label",l.title+(complete?" tamamlandı":next?" sıradaki bölüm":" kilitli"));b.disabled=!complete&&!next;b.onclick=()=>{if(complete||next)start(l)};$("constellation").appendChild(b)});const badges=[["🌱","İlk Adım",done>=1],["⭐","Beş Yıldız",done>=5],["🏅","On Bölüm",done>=10],["🏆","Usta Çözücü",done>=20],["👑","Kelime Efsanesi",done>=30],["🔥","Günlük Kaşif",!!state.completed["daily-"+Math.floor(Date.now()/86400000)]]];$("badgeList").innerHTML=badges.map(x=>'<div class="badge-item '+(x[2]?"earned":"")+'"><strong>'+(x[2]?x[0]:"🔒")+'</strong>'+x[1]+'</div>').join("");$("statsText").textContent=done+" / 30 bölüm · "+state.stats.wordsSolved+" kelime çözüldü · "+state.stats.gamesStarted+" oyun başlatıldı · "+state.stats.hintsUsed+" harf ipucu kullanıldı · "+dailyDone+" günlük bulmaca tamamlandı · En hızlı çözüm: "+bestLabel+".";$("dailyStreakFill").style.width=Math.min(100,streak/7*100)+"%";$("dailyStreakText").textContent="Günlük seri: "+streak+" gün · 7 günlük hedefe "+Math.min(streak,7)+"/7"}
-function start(level,duelMode=false){duel=duelMode;turn=1;scores=[0,0];startedAt=Date.now();state.stats.gamesStarted++;persist();build(level);$("headerTitle").textContent=level.title;screen("game");render()}
+function start(level,duelMode=false){duel=duelMode;turn=1;scores=[0,0];gameFinished=false;startedAt=Date.now();state.stats.gamesStarted++;persist();build(level);$("headerTitle").textContent=level.title;screen("game");render()}
 function renderLevels(){$("levelList").innerHTML="";levels.forEach((l,i)=>{let b=document.createElement("button");b.className="level";b.innerHTML=`<span><b>${String(i+1).padStart(2,"0")}. ${l.title}</b><small>${l.difficulty} · ${l.size}×${l.size}</small></span><b>${state.completed[l.id]?"✓":"Oyna →"}</b>`;b.addEventListener("click",()=>start(l));$("levelList").appendChild(b)})}
 let questionBank=null;
 async function loadQuestionBank(){
@@ -301,12 +302,12 @@ $("saveProfile").onclick=()=>{const name=$("playerName").value.trim();if(name&&n
 $("tutorialNext").onclick=()=>{if(tutorialStep<2){tutorialStep++;renderTutorial()}else finishTutorial()};$("skipTutorial").onclick=finishTutorial;
 document.querySelectorAll("[data-accent]").forEach(b=>b.onclick=()=>{state.accent=b.dataset.accent;theme();persist()});
 $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
-$("hint").onclick=()=>{let x=board[selected.r]?.[selected.c];if(!x||!x.answer||x.locked)return;state.stats.hintsUsed++;persist();x.value=x.answer;x.locked=true;let w=activeWord();if(w)verifyWord(w,true);render();toast("Harf açıldı.")};
+$("hint").onclick=()=>{let x=board[selected.r]?.[selected.c];if(!x||!x.answer||x.locked||gameFinished)return;state.stats.hintsUsed++;persist();x.value=x.answer;const w=activeWord();if(!w||!verifyWord(w,true))x.locked=true;render();toast("Harf açıldı.")};
 $("check").onclick=()=>{let w=activeWord();if(w)verifyWord(w)};
 $("clear").onclick=()=>{let w=activeWord();if(!w)return;cellsFor(w).forEach(([r,c])=>{if(!board[r][c].locked)board[r][c].value=""});render()};
 $("soundBtn").onclick=()=>{state.sound=!state.sound;$("soundBtn").textContent=state.sound?"Açık":"Kapalı";persist()};
 $("vibeBtn").onclick=()=>{state.vibe=!state.vibe;$("vibeBtn").textContent=state.vibe?"Açık":"Kapalı";persist()};
-$("resetBtn").onclick=()=>{if(confirm("Tamamlanan bölüm kayıtları silinsin mi?")){state.completed={};persist();renderLevels();toast("Kayıtlar sıfırlandı.")}};
+$("resetBtn").onclick=()=>{if(confirm("Tüm oyun ilerlemesi, istatistikler, rekorlar ve günlük seri sıfırlansın mı? Profilin ve tema tercihlerin korunur.")){state.completed={};state.bestTimes={};state.stats={gamesStarted:0,wordsSolved:0,hintsUsed:0};state.dailyStreak=0;state.lastDailyDay=null;state.dailyCompletions=0;persist();renderLevels();refreshHome();toast("Oyun ilerlemesi sıfırlandı.")}};
 window.addEventListener("keydown",e=>{if(!$("game").classList.contains("active"))return;if(e.key==="Enter"){e.preventDefault();enterLetter("ENTER")}else if(e.key==="Backspace"){e.preventDefault();enterLetter("⌫")}else{let k=trUpper(e.key);if(Array.from(k).length===1&&"ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ".includes(k)){e.preventDefault();enterLetter(k)}}});
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
 theme();keyboard();$("soundBtn").textContent=state.sound?"Açık":"Kapalı";$("vibeBtn").textContent=state.vibe?"Açık":"Kapalı";refreshHome();
