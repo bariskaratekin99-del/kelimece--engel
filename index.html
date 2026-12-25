@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#0f766e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="ÇENGEL+">
+<meta name="apple-mobile-web-app-title" content="KELİMECE">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<title>ÇENGEL+ v6.2</title>
+<title>KELİMECE · Türkçe Çengel Bulmaca</title>
 <style>
 :root{--bg:#f3f5f2;--surface:#fff;--surface2:#e8eeeb;--ink:#172321;--muted:#65736f;--line:#d4dfda;--accent:#087f70;--accent2:#d5f5ed;--clue:#dbeafe;--clueink:#1e3a8a;--locked:#dcfce7;--lockedink:#14532d;--selected:#fff0c2;--error:#fee2e2;--shadow:0 8px 26px #102b2414}
 [data-theme=dark]{--bg:#101715;--surface:#19221f;--surface2:#25312c;--ink:#e9f2ee;--muted:#a3b2ab;--line:#34443d;--accent:#36c9ad;--accent2:#17483e;--clue:#1c3150;--clueink:#c9ddff;--locked:#123d27;--lockedink:#a8f0be;--selected:#554019;--error:#4b2020;--shadow:0 8px 26px #0005}
@@ -58,7 +58,7 @@ h1{font-size:23px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;line-hei
 </head>
 <body>
 <div class="app">
-<header class="top"><div class="brand"><span class="brandmark">Ç+</span><span id="headerTitle">ÇENGEL+</span></div><div class="top-actions"><button class="small" id="homeBtn">Ana</button><button class="small" id="themeBtn">Koyu</button></div></header>
+<header class="top"><div class="brand"><span class="brandmark">K</span><span id="headerTitle">KELİMECE</span></div><div class="top-actions"><button class="small" id="homeBtn">Ana</button><button class="small" id="themeBtn">Koyu</button></div></header>
 <main class="screen active" id="home">
  <section class="hero"><h1>Çengel Bulmaca</h1><div class="sub">Türkçe kelimeler, kesişen harfler ve kısa meydan okumalar. Çöz, kelimeleri kilitle, ilerlemeni kaydet.</div></section>
  <div class="profile-strip" id="homeProfile"><div class="avatar" id="homeAvatar">🦊</div><div style="flex:1;min-width:0"><b id="homeName">Misafir oyuncu</b><div class="sub" id="homeStats">Profilini oluştur ve yolculuğa başla.</div></div><button class="small" id="profileBtn">Profil</button></div><div class="modes">
@@ -1554,7 +1554,7 @@ function openProfile(){$("playerName").value=state.playerName||"";document.query
 const tutorialSteps=[["İpucunu oku","Her kelimenin başlangıcında bir ipucu bulunur. İpucuna göre cevabı bul.","İPUCU → ? ? ?","Örneğin: Mırlayan evcil hayvan cevabı KEDİ."],["Harfleri yerleştir","Bir harf kutusuna dokun ve alttaki klavyeden cevabı yaz. Kesişen kelimeler ortak harfleri kullanır.","K E D İ","Doğru kelime tamamlandığında otomatik olarak kilitlenir."],["İpucundan yardım al","Takıldığında Harf aç seçeneğini kullanabilir, kelimeler arasında oklarla geçiş yapabilirsin.","💡 HARF AÇ","Hazırsın. Şimdi ilk bölümünü çözebilirsin."]];
 function renderTutorial(){const t=tutorialSteps[tutorialStep];$("tutorialCount").textContent=(tutorialStep+1)+"/3";$("tutorialTitle").textContent=t[0];$("tutorialText").textContent=t[1];$("tutorialDemo").textContent=t[2];$("tutorialTip").textContent=t[3];$("tutorialNext").textContent=tutorialStep===2?"Oyuna başla":"Sonraki"}
 function showTutorial(){tutorialStep=0;renderTutorial();$("headerTitle").textContent="Öğretici";screen("tutorial")}
-function finishTutorial(){state.tutorialDone=true;persist();$("headerTitle").textContent="ÇENGEL+";screen("home")}
+function finishTutorial(){state.tutorialDone=true;persist();$("headerTitle").textContent="KELİMECE";screen("home")}
 function renderProgress(){const done=levels.filter(l=>!!state.completed[l.id]).length,dailyDone=Number(state.dailyCompletions||0),streak=Number(state.dailyStreak||0),best=Object.values(state.bestTimes||{}).filter(Number.isFinite).sort((a,b)=>a-b)[0],bestLabel=best===undefined?"—":Math.floor(best/60)+":"+String(best%60).padStart(2,"0");$("progressCount").textContent=done+"/"+levels.length;$("progressFill").style.width=(done/levels.length*100)+"%";$("journeyCaption").textContent=done===levels.length?"Tüm yıldızlar senin. Kelime ustası oldun!":done+" bölüm tamamlandı · Sıradaki hedef: "+(done+1)+". bölüm";$("constellation").innerHTML="";levels.forEach((l,i)=>{const complete=!!state.completed[l.id],next=!complete&&levels.slice(0,i).every(x=>state.completed[x.id]),b=document.createElement("button");b.className="star-node"+(complete?" done":next?" next":"");b.style.gridRow=String(Math.floor(i/3)+1);const col=i%3;b.style.gridColumn=String(Math.floor(i/3)%2===0?col+1:3-col);b.innerHTML=(complete?"★":String(i+1))+(next?'<small>▶</small>':"");b.title=l.title+(complete?" · Tamamlandı":next?" · Sıradaki keşif":" · Önceki bölümü tamamla");b.setAttribute("aria-label",l.title+(complete?" tamamlandı":next?" sıradaki bölüm":" kilitli"));b.disabled=!complete&&!next;b.onclick=()=>{if(complete||next)start(l)};$("constellation").appendChild(b)});const badges=[["🌱","İlk Adım",done>=1],["⭐","Beş Yıldız",done>=5],["🏅","On Bölüm",done>=10],["🏆","Usta Çözücü",done>=20],["👑","Kelime Efsanesi",done>=60],["🔥","Günlük Kaşif",!!state.completed["daily-"+localDayNumber()]]];$("badgeList").innerHTML=badges.map(x=>'<div class="badge-item '+(x[2]?"earned":"")+'"><strong>'+(x[2]?x[0]:"🔒")+'</strong>'+x[1]+'</div>').join("");$("statsText").textContent=done+" / "+levels.length+" bölüm · "+state.stats.wordsSolved+" kelime çözüldü · "+state.stats.gamesStarted+" oyun başlatıldı · "+state.stats.hintsUsed+" harf ipucu kullanıldı · "+dailyDone+" günlük bulmaca tamamlandı · En hızlı çözüm: "+bestLabel+".";$("dailyStreakFill").style.width=Math.min(100,streak/7*100)+"%";$("dailyStreakText").textContent="Günlük seri: "+streak+" gün · 7 günlük hedefe "+Math.min(streak,7)+"/7"}
 function start(level,duelMode=false){duel=duelMode;turn=1;scores=[0,0];gameFinished=false;startedAt=Date.now();state.stats.gamesStarted++;persist();build(level);$("headerTitle").textContent=level.title;screen("game");render()}
 function renderLevels(){$("levelList").innerHTML="";levels.forEach((l,i)=>{let b=document.createElement("button");b.className="level";b.innerHTML=`<span><b>${String(i+1).padStart(2,"0")}. ${l.title}</b><small>${l.difficulty} · ${l.size}×${l.size}</small></span><b>${state.completed[l.id]?"✓":"Oyna →"}</b>`;b.addEventListener("click",()=>start(l));$("levelList").appendChild(b)})}
@@ -1562,7 +1562,7 @@ let questionBank=null;
 async function loadQuestionBank(){
  if(questionBank)return questionBank;
  try{const response=await fetch("./data/question-bank.v1.json",{cache:"no-cache"});if(!response.ok)throw new Error("Soru bankası yüklenemedi");const data=await response.json();if(!Array.isArray(data.questions)||!data.questions.length)throw new Error("Soru bankası boş");questionBank=data.questions.filter(q=>q&&q.answer&&q.clue&&Array.from(q.answer).length<=9);if(!questionBank.length)throw new Error("Kullanılabilir soru bulunamadı");return questionBank}
- catch(error){console.warn("ÇENGEL+ soru bankası:",error);return null}
+ catch(error){console.warn("KELİMECE soru bankası:",error);return null}
 }
 function dailyLevelFromBank(bank){
  const day=localDayNumber(),baseSeed=(day+20261225)>>>0;
@@ -1583,7 +1583,7 @@ async function startDaily(){
  if(bank){try{start(dailyLevelFromBank(bank));return}catch(error){console.error("Günlük bulmaca üretilemedi:",error)}}
  const day=localDayNumber(),fallback={...levels[day%10],id:"daily-"+day,title:"Günlük Mini",difficulty:"Günlük"};start(fallback);toast("Çevrimdışı yedek bulmaca açıldı.")
 }
-$("homeBtn").onclick=()=>{$("headerTitle").textContent="ÇENGEL+";screen("home")};
+$("homeBtn").onclick=()=>{$("headerTitle").textContent="KELİMECE";screen("home")};
 $("themeBtn").onclick=()=>{state.theme=state.theme==="dark"?"light":"dark";theme();persist()};
 $("dailyBtn").onclick=()=>startDaily();
 $("levelsBtn").onclick=()=>{renderLevels();$("headerTitle").textContent="Bölümler";screen("levels")};
