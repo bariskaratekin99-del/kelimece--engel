@@ -288,7 +288,7 @@ function dailyLevelFromBank(bank){
 async function startDaily(){
  const bank=await loadQuestionBank();
  if(bank){try{start(dailyLevelFromBank(bank));return}catch(error){console.error("Günlük bulmaca üretilemedi:",error)}}
- const day=Math.floor(Date.now()/86400000);start(levels[day%10]);toast("Çevrimdışı yedek bulmaca açıldı.")
+ const day=Math.floor(Date.now()/86400000),fallback={...levels[day%10],id:"daily-"+day,title:"Günlük Mini",difficulty:"Günlük"};start(fallback);toast("Çevrimdışı yedek bulmaca açıldı.")
 }
 $("homeBtn").onclick=()=>{$("headerTitle").textContent="ÇENGEL+";screen("home")};
 $("themeBtn").onclick=()=>{state.theme=state.theme==="dark"?"light":"dark";theme();persist()};
