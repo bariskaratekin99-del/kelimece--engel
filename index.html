@@ -133,34 +133,78 @@ function screen(name){["home","levels","settings"].forEach(x=>$(x).classList.tog
 function cellsFor(w){return Array.from(w.answer).map((_,i)=>[w.dir==="H"?w.r:w.r+i,w.dir==="H"?w.c+i:w.c])}
 function canPlace(entries,w,r,c,dir,n){let chars=Array.from(w.answer);for(let i=0;i<chars.length;i++){let rr=dir==="H"?r:r+i,cc=dir==="H"?c+i:c;if(rr<0||cc<0||rr>=n||cc>=n)return false;let cell=entries[rr][cc];if(cell.answer&&cell.answer!==chars[i])return false;if(cell.answer&&cell.dirs.includes(dir))return false;}return true}
 function generateLayout(level){
- const n=level.size, cells=Array.from({length:n},()=>Array.from({length:n},()=>({answer:"",value:"",locked:false,words:[],dirs:[],clues:[]})));
- const placed=[];
- const first=level.entries[0];let startR=Math.max(0,Math.floor(n/2)-2),startC=Math.max(0,Math.floor((n-first.answer.length)/2));
- // Place first horizontal word centered.
- function put(w,r,c,dir){w.r=r;w.c=c;w.dir=dir;cellsFor(w).forEach(([rr,cc],i)=>{let x=cells[rr][cc];x.answer=Array.from(w.answer)[i];x.words.push(w.id);if(!x.dirs.includes(dir))x.dirs.push(dir)});placed.push(w)}
- put({...first,id:"w0"},startR,startC,"H");
- for(let idx=1;idx<level.entries.length;idx++){
-  const ent=level.entries[idx],w={...ent,id:"w"+idx};let found=null;
-  // Search all crossings against already placed words; prioritize near board center.
-  const candidates=[];
-  for(const old of placed){const oldCells=cellsFor(old);for(let oi=0;oi<oldCells.length;oi++){const [or,oc]=oldCells[oi];
-   for(let j=0;j<w.answer.length;j++){if(w.answer[j]!==cells[or][oc].answer)continue;
-    const dir=old.dir==="H"?"V":"H";const r=dir==="V"?or-j:or,c=dir==="H"?oc-j:oc;
-    candidates.push({r,c,dir,dist:Math.abs(r-n/2)+Math.abs(c-n/2)});
-   }
-  }}
-  candidates.sort((a,b)=>a.dist-b.dist);
-  for(const p of candidates){if(canPlace(cells,w,p.r,p.c,p.dir,n)){found=p;break}}
-  if(found)put(w,found.r,found.c,found.dir);
-  else{
-   // Fallback: place a non-overlapping word in the opposite direction in a free lane.
-   let ok=false;for(let r=0;r<n&&!ok;r++)for(let c=0;c<n&&!ok;c++)for(const dir of ["V","H"]){if(canPlace(cells,w,r,c,dir,n)){put(w,r,c,dir);ok=true;break}}
-   if(!ok)throw new Error("Bulmaca yerleşemedi: "+w.answer);
+ const n=level.size, source=level.entries;
+ // Deterministic randomized search: try different word orders and keep the
+ // layout with the most intersecting words. Same level always gives same board.
+ let seed=2166136261;
+ for(const ch of source.map(x=>x.answer).join("|")){seed^=ch.charCodeAt(0);seed=Math.imul(seed,16777619)}
+ const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+ let best=null;
+ const attempts=Math.max(140,source.length*45);
+ for(let attempt=0;attempt<attempts;attempt++){
+  const cells=Array.from({length:n},()=>Array.from({length:n},()=>({answer:"",value:"",locked:false,words:[],dirs:[],clues:[]})));
+  const placed=[];
+  const remaining=source.map((entry,index)=>({...entry,id:"w"+index})).sort(()=>random()-.5);
+  const first=remaining.shift(),firstDir=random()<.5?"H":"V";
+  const firstStart=Math.max(0,Math.floor((n-first.answer.length)/2));
+  function put(w,r,c,dir){
+   w.r=r;w.c=c;w.dir=dir;
+   cellsFor(w).forEach(([rr,cc],i)=>{const cell=cells[rr][cc];cell.answer=Array.from(w.answer)[i];cell.words.push(w.id);if(!cell.dirs.includes(dir))cell.dirs.push(dir)});
+   placed.push(w);
   }
+  put(first,firstDir==="H"?firstStart:firstStart,firstDir==="H"?firstStart:firstStart,firstDir);
+  function crossingCandidates(w){
+   const out=[];
+   for(let r=0;r<n;r++)for(let c=0;c<n;c++)for(const dir of ["H","V"]){
+    if((dir==="H"&&c+w.answer.length>n)||(dir==="V"&&r+w.answer.length>n))continue;
+    let crossings=0,valid=true;
+    for(let i=0;i<w.answer.length;i++){
+     const rr=r+(dir==="V"?i:0),cc=c+(dir==="H"?i:0),cell=cells[rr][cc];
+     if(cell.answer&&(cell.answer!==w.answer[i]||cell.dirs.includes(dir))){valid=false;break}
+     if(cell.answer)crossings++;
+    }
+    if(valid&&crossings)out.push({r,c,dir,crossings,distance:Math.abs(r-n/2)+Math.abs(c-n/2)});
+   }
+   return out;
+  }
+  while(remaining.length){
+   const options=remaining.map(w=>({w,candidates:crossingCandidates(w)})).filter(x=>x.candidates.length);
+   if(options.length){
+    options.sort((x,y)=>x.candidates.length-y.candidates.length);
+    const chosen=options[Math.floor(random()*Math.min(3,options.length))];
+    chosen.candidates.sort((x,y)=>y.crossings-x.crossings||x.distance-y.distance);
+    const limit=Math.min(3,chosen.candidates.length);
+    const pos=chosen.candidates[Math.floor(random()*limit)];
+    put(chosen.w,pos.r,pos.c,pos.dir);
+    remaining.splice(remaining.indexOf(chosen.w),1);
+   }else{
+    const w=remaining.shift(),free=[];
+    for(let r=0;r<n;r++)for(let c=0;c<n;c++)for(const dir of ["H","V"]){
+     if((dir==="H"&&c+w.answer.length>n)||(dir==="V"&&r+w.answer.length>n))continue;
+     let valid=true;
+     for(let i=0;i<w.answer.length;i++){const rr=r+(dir==="V"?i:0),cc=c+(dir==="H"?i:0);if(cells[rr][cc].answer){valid=false;break}}
+     if(valid)free.push({r,c,dir});
+    }
+    if(!free.length)break;
+    const pos=free[Math.floor(random()*free.length)];
+    put(w,pos.r,pos.c,pos.dir);
+   }
+  }
+  if(placed.length!==source.length)continue;
+  let intersecting=0,totalCrossings=0;
+  for(const w of placed){
+   let count=0;
+   for(let i=0;i<w.answer.length;i++){const rr=w.r+(w.dir==="V"?i:0),cc=w.c+(w.dir==="H"?i:0);if(cells[rr][cc].dirs.length>1)count++}
+   if(count)intersecting++;
+   totalCrossings+=count;
+  }
+  const score=intersecting*1000+totalCrossings;
+  if(!best||score>best.score)best={score,cells,words:placed.map(w=>({...w}))};
+  if(intersecting===source.length)break;
  }
- // A clue square is immediately before each answer. Multiple clues can share one square.
- for(const w of placed){let r=w.dir==="H"?w.r:w.r-1,c=w.dir==="H"?w.c-1:w.c;if(r>=0&&c>=0&&r<n&&c<n){cells[r][c].clues.push({id:w.id,arrow:w.dir==="H"?"→":"↓",text:w.clue});}}
- // If clue squares overlap letters, keep the word playable; clue appears in clue bar when selected.
+ if(!best)throw new Error("Bulmaca yerleşemedi.");
+ const cells=best.cells,placed=best.words;
+ for(const w of placed){const r=w.dir==="H"?w.r:w.r-1,c=w.dir==="H"?w.c-1:w.c;if(r>=0&&c>=0&&r<n&&c<n)cells[r][c].clues.push({id:w.id,arrow:w.dir==="H"?"→":"↓",text:w.clue});}
  return {cells,words:placed};
 }
 function build(level){current=level;const built=generateLayout(level);board=built.cells;current.words=built.words;const first=current.words[0];selected={r:first.r,c:first.c,dir:first.dir};}
