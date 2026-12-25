@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ÇENGEL+">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<title>ÇENGEL+ v6.2</title>
+<style>
+:root{--bg:#f3f5f2;--surface:#fff;--surface2:#e8eeeb;--ink:#172321;--muted:#65736f;--line:#d4dfda;--accent:#087f70;--accent2:#d5f5ed;--clue:#dbeafe;--clueink:#1e3a8a;--locked:#dcfce7;--lockedink:#14532d;--selected:#fff0c2;--error:#fee2e2;--shadow:0 8px 26px #102b2414}
+[data-theme=dark]{--bg:#101715;--surface:#19221f;--surface2:#25312c;--ink:#e9f2ee;--muted:#a3b2ab;--line:#34443d;--accent:#36c9ad;--accent2:#17483e;--clue:#1c3150;--clueink:#c9ddff;--locked:#123d27;--lockedink:#a8f0be;--selected:#554019;--error:#4b2020;--shadow:0 8px 26px #0005}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overscroll-behavior:none}
+body{min-height:100%;overflow:hidden}
+button{font:inherit;touch-action:manipulation}
+.app{height:100dvh;max-width:520px;margin:auto;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);background:var(--bg)}
+.top{height:54px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;letter-spacing:.2px}.brandmark{width:30px;height:30px;border-radius:9px;background:var(--accent);color:white;display:grid;place-items:center;font-weight:900}
+.top-actions{display:flex;gap:7px}.small,.navbtn,.action,.mode,.level{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:11px;padding:8px 11px;font-weight:700}
+.screen{display:none;flex:1;min-height:0;overflow:auto;padding:14px 14px calc(14px + env(safe-area-inset-bottom));gap:12px;flex-direction:column}.screen.active{display:flex}
+.hero,.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+h1{font-size:23px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;line-height:1.45}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{min-height:112px;text-align:left;background:var(--surface);display:flex;flex-direction:column;gap:7px;padding:14px;box-shadow:var(--shadow)}
+.mode b{font-size:15px}.mode span:last-child{font-size:12px;color:var(--muted);line-height:1.35}.tag{font-size:10px;font-weight:900;letter-spacing:.6px;color:var(--accent)}
+.section-title{font-size:17px;font-weight:850;margin:3px 0}
+.level{background:var(--surface);display:flex;justify-content:space-between;align-items:center;text-align:left;padding:13px}
+.level small{display:block;color:var(--muted);margin-top:3px}
+.game{display:none;flex:1;min-height:0;flex-direction:column}.game.active{display:flex}
+.duel{display:none;justify-content:space-between;align-items:center;padding:7px 12px;background:var(--accent2);font-size:12px;font-weight:800}.duel.on{display:flex}
+.cluebar{display:flex;align-items:center;gap:7px;background:var(--surface);padding:8px 10px;border-bottom:1px solid var(--line);min-height:58px}
+.cluenav{display:flex;gap:5px}.navbtn{padding:8px 10px}.cluetext{flex:1;font-size:13px;font-weight:750;line-height:1.3}
+.boardarea{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:8px;overflow:auto}
+.grid{display:grid;gap:2px;background:var(--line);padding:2px;border-radius:9px;width:min(100%, min(43vh, 440px));aspect-ratio:1;max-height:100%}
+.cell{min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;border-radius:3px;background:var(--surface);font-weight:850;font-size:clamp(11px,3.3vw,19px);overflow:hidden;cursor:pointer}
+.cell.block{background:var(--surface2)}
+.cell.clue{background:var(--clue);color:var(--clueink);font-size:clamp(6px,1.65vw,9px);line-height:1.05;text-align:center;padding:1px;flex-direction:column;gap:1px}
+.cell.clue .part{width:100%;display:flex;align-items:center;justify-content:center;gap:1px;flex:1;overflow:hidden}
+.cell.clue .part+.part{border-top:1px dashed currentColor}
+.cell.activeword{background:var(--selected)}.cell.selected{outline:2px solid #e49b19;z-index:2}
+.cell.locked{background:var(--locked);color:var(--lockedink)}.cell.error{background:var(--error)}
+.controls{display:flex;gap:6px;padding:7px 9px;background:var(--surface);border-top:1px solid var(--line)}
+.action{flex:1;padding:8px 4px;font-size:12px}
+.keyboard{background:var(--surface2);padding:7px 5px calc(7px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:5px;border-top:1px solid var(--line);flex:none}
+.krow{display:flex;justify-content:center;gap:3px}.key{flex:1;max-width:38px;height:clamp(32px,5.2vh,42px);border:0;border-radius:6px;background:var(--surface);color:var(--ink);font-size:14px;font-weight:750;box-shadow:0 1px 0 var(--line)}
+.key.wide{max-width:58px;font-size:11px}.key.enter{background:var(--accent);color:white}
+.toast{position:fixed;z-index:20;top:calc(env(safe-area-inset-top) + 62px);left:50%;transform:translate(-50%,-8px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:30px;font-size:12px;font-weight:800;transition:.18s;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+.setting{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:13px}
+.setting small{display:block;color:var(--muted);margin-top:3px}.muted{color:var(--muted)}
+@media(max-height:720px){.grid{width:min(100%, 36vh, 390px)}.keyboard{gap:3px;padding-top:5px}.key{height:31px}.screen{padding:10px;gap:9px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><span class="brandmark">Ç+</span><span id="headerTitle">ÇENGEL+</span></div><div class="top-actions"><button class="small" id="homeBtn">Ana</button><button class="small" id="themeBtn">Koyu</button></div></header>
+<main class="screen active" id="home">
+ <section class="hero"><h1>Çengel Bulmaca</h1><div class="sub">Türkçe kelimeler, kesişen harfler ve kısa meydan okumalar. Çöz, kelimeleri kilitle, ilerlemeni kaydet.</div></section>
+ <div class="modes">
+  <button class="mode" id="dailyBtn"><span class="tag">GÜNLÜK</span><b>Günlük Mini</b><span>Her gün değişen mini bulmaca.</span></button>
+  <button class="mode" id="levelsBtn"><span class="tag">30 BÖLÜM</span><b>Bölümler</b><span>Kolaydan zora tematik bulmacalar.</span></button>
+  <button class="mode" id="duelBtn"><span class="tag">2 OYUNCU</span><b>Düello</b><span>Aynı cihazda sırayla yarışın.</span></button>
+  <button class="mode" id="settingsBtn"><span class="tag">TERCİHLER</span><b>Ayarlar</b><span>Tema, ses, titreşim ve kayıt.</span></button>
+ </div>
+ <section class="panel"><b>Nasıl oynanır?</b><div class="sub" style="margin-top:5px">Bir harf kutusuna dokun. İpucunu üstte gör. Harfleri alttaki Türkçe klavyeyle gir. Bir kelime tamamen doğru olduğunda kilitlenir. Kesişen harfler ortak kullanılır.</div></section>
+</main>
+<section class="screen" id="levels"><div class="section-title">Bölüm seç</div><div class="sub">30 tematik bölüm · ilerlemen bu cihazda saklanır.</div><div id="levelList" style="display:flex;flex-direction:column;gap:7px"></div></section>
+<section class="screen" id="settings">
+ <div class="setting"><div><b>Ses efektleri</b><small>Doğru ve hatalı giriş uyarıları</small></div><button class="small" id="soundBtn">Açık</button></div>
+ <div class="setting"><div><b>Titreşim</b><small>Destekleyen cihaz ve tarayıcılarda</small></div><button class="small" id="vibeBtn">Açık</button></div>
+ <div class="setting"><div><b>İlerlemeyi sıfırla</b><small>Tamamlanan bölüm kayıtlarını temizle</small></div><button class="small" id="resetBtn">Sıfırla</button></div>
+ <div class="panel sub">Not: iOS Safari titreşim API'sini her sürümde desteklemez. Ses, ilk kullanıcı dokunuşundan sonra etkinleşir.</div>
+</section>
+<section class="game" id="game">
+ <div class="duel" id="duelBar"><span id="score1">Oyuncu 1: 0</span><span id="turn">Sıra: 1</span><span id="score2">Oyuncu 2: 0</span></div>
+ <div class="cluebar"><div class="cluenav"><button class="navbtn" id="prev">◀</button><button class="navbtn" id="next">▶</button></div><div class="cluetext" id="clueText">Bir kutu seç</div></div>
+ <div class="boardarea"><div class="grid" id="grid"></div></div>
+ <div class="controls"><button class="action" id="hint">Harf aç</button><button class="action" id="check">Kontrol</button><button class="action" id="clear">Temizle</button></div>
+ <div class="keyboard" id="keyboard"></div>
+</section>
+</div><div class="toast" id="toast"></div>
+<script>
+"use strict";
+const STORE="cengel_plus_v62";
+const trUpper=s=>String(s).toLocaleUpperCase("tr-TR").normalize("NFC");
+const WORDS=[
+ [["DEMLİK","Çay demlenen kap"],["KAŞIK","Yemek karıştırma aracı"],["BIÇAK","Kesici mutfak gereci"],["KASE","Çorba içilen kap"],["FIRIN","Yemek pişirme bölmesi"]],
+ [["KAPI","Odaya giriş bölmesi"],["KASA","Para veya değerli eşya kutusu"],["HALI","Yere serilen dokuma"],["LAMBA","Işık veren ev eşyası"],["KOLTUK","Üzerine oturulan mobilya"]],
+ [["ŞİİR","Duygu ve düşüncelerin dizelerle anlatımı"],["ROMAN","Uzun kurmaca düzyazı eseri"],["ÖYKÜ","Kısa olay anlatısı"],["UYAK","Dize sonlarındaki ses benzerliği"],["TİYATRO","Sahnede oynanmak için yazılan eser"]],
+ [["DELTA","Akarsuyun denize döküldüğü birikinti ovası"],["DAĞ","Çevresine göre yüksek yer şekli"],["ÇÖL","Yağışın çok az olduğu kurak bölge"],["BOĞAZ","İki denizi bağlayan dar su yolu"],["ADA","Dört yanı suyla çevrili kara parçası"]],
+ [["ELMA","Ağaçta yetişen yuvarlak meyve"],["ARMUT","Saplı, tatlı bir yaz meyvesi"],["ÜZÜM","Salkım hâlinde yetişen meyve"],["KİRAZ","Kırmızı çekirdekli yaz meyvesi"],["İNCİR","İçi çok sayıda küçük tohumlu meyve"]],
+ [["ANKARA","Türkiye'nin başkenti"],["İZMİR","Ege kıyısındaki büyük kent"],["BURSA","Uludağ'ın eteklerindeki şehir"],["VAN","Doğu Anadolu'daki gölün adıyla anılan il"],["MUĞLA","Bodrum ve Fethiye'nin bulunduğu il"]],
+ [["KEDİ","Mırlayan evcil hayvan"],["KÖPEK","Sadık evcil hayvan"],["AT","Binilen güçlü memeli"],["KUŞ","Kanatlarıyla uçabilen hayvan"],["BALIK","Solungaçla nefes alan su canlısı"]],
+ [["DENİZ","Tuzlu geniş su kütlesi"],["GÖL","Karalarla çevrili su birikintisi"],["IRMAK","Büyük akarsu"],["YAĞMUR","Bulutlardan düşen su damlaları"],["DALGA","Rüzgârla kabaran deniz hareketi"]],
+ [["KALEM","Yazı yazma aracı"],["DEFTER","Not tutulan yapraklı eşya"],["SİLGİ","Kalem izini yok eden araç"],["ÇANTA","Eşya taşımaya yarayan kap"],["KİTAP","Basılı veya dijital eser"]],
+ [["GÜNEŞ","Dünyaya ışık ve ısı veren yıldız"],["GÖK","Dünya'nın üzerinde görünen boşluk"],["YILDIZ","Gece gökyüzünde parlayan gök cismi"],["BULUT","Gökyüzündeki su damlacığı topluluğu"],["GEZEGEN","Bir yıldız çevresinde dolanan gök cismi"]],
+ [["FUTBOL","Ayakla oynanan takım sporu"],["KALE","Futbolda topun sokulmaya çalışıldığı yer"],["GOL","Topun kaleye girmesiyle kazanılan sayı"],["HAKEM","Oyunu kurallara göre yöneten kişi"],["FORMA","Sporcunun giydiği takım giysisi"]],
+ [["MÜZİK","Seslerin ritim ve ezgiyle düzenlenmesi"],["NOTA","Müzik sesini gösteren işaret"],["ŞARKI","Sözlü müzik eseri"],["RİTİM","Seslerin düzenli vuruş akışı"],["SAZ","Telli geleneksel çalgı"]],
+ [["SAAT","Zamanı gösteren araç"],["TAKVİM","Günleri ve ayları gösteren çizelge"],["HAFTA","Yedi günlük zaman dilimi"],["SABAH","Günün ilk bölümü"],["GECE","Güneş battıktan sonraki zaman"]],
+ [["TREN","Ray üzerinde ilerleyen taşıt"],["GEMİ","Denizde yolcu veya yük taşıtı"],["UÇAK","Havada yolcu taşıyan araç"],["OTOBÜS","Çok sayıda yolcu taşıyan kara taşıtı"],["VAPUR","Deniz yolcu taşıtı"]],
+ [["DOKTOR","Hastalıkları teşhis ve tedavi eden kişi"],["HEKİM","Doktorun diğer adı"],["HEMŞİRE","Hastaya bakım veren sağlık çalışanı"],["ECZANE","İlaç satılan sağlık işletmesi"],["İLAÇ","Hastalığın tedavisinde kullanılan madde"]],
+ [["ORMAN","Ağaçlarla kaplı geniş alan"],["AĞAÇ","Gövdesi ve dalları olan bitki"],["ÇİÇEK","Bitkinin renkli üreme organı"],["TOPRAK","Bitkilerin kök saldığı yüzey"],["TOHUM","Yeni bitkiyi oluşturan yapı"]],
+ [["BİLGİ","Öğrenme ve araştırmayla edinilen birikim"],["AKIL","Düşünme ve anlama yetisi"],["FİKİR","Bir konu hakkındaki düşünce"],["SORU","Yanıt bekleyen ifade"],["YANIT","Sorunun karşılığı"]],
+ [["DONANIM","Bilgisayarın fiziksel parçaları"],["EKRAN","Görüntünün izlendiği yüzey"],["FARE","Bilgisayar imlecini yöneten aygıt"],["KLAVYE","Yazı yazmaya yarayan tuş takımı"],["YAZILIM","Bilgisayara ne yapacağını söyleyen programlar"]],
+ [["DENKLEM","Bilinmeyen içeren matematik eşitliği"],["AÇI","İki ışının oluşturduğu açıklık"],["ÇEMBER","Düzlemde sabit noktaya eşit uzaklıktaki noktalar"],["KESİR","Bir bütünün eş parçalarından biri veya birkaçı"],["ORAN","İki çokluğun bölme yoluyla karşılaştırılması"]],
+ [["ŞEF","Mutfak ekibinin başındaki aşçı"],["TAVA","Yemek kızartılan mutfak gereci"],["TENCERE","Yemek pişirmeye yarayan kap"],["UN","Tahılların öğütülmesiyle elde edilen toz"],["MAYa","Hamurun kabarmasını sağlayan canlı kültür"]],
+ [["PUSULA","Yön bulmaya yarayan araç"],["HARİTA","Bir yerin kuşbakışı çizimi"],["KUZEY","Ana yönlerden biri"],["GÜNEY","Kuzeyin karşıtı olan yön"],["DOĞU","Güneşin doğduğu yön"]],
+ [["MİRAS","Birinden kalan mal veya hak"],["TARİH","Geçmişteki olayları inceleyen alan"],["KALE","Savunma amacıyla yapılmış yapı"],["ANTİK","Çok eski çağlardan kalma"],["ÇAĞ","Tarihte belirli dönem"]],
+ [["AKCİĞER","Solunumda görevli organ"],["KALP","Kanı vücuda pompalayan organ"],["BEYİN","Sinir sisteminin yönetim merkezi"],["KEMİK","İskeleti oluşturan sert doku"],["KAN","Damar içinde dolaşan yaşamsal sıvı"]],
+ [["ENERJİ","İş yapabilme kapasitesi"],["ERİME","Katının ısı alarak sıvıya dönüşmesi"],["IŞIK","Görmeyi sağlayan enerji biçimi"],["ISI","Sıcaklıkla ilgili enerji aktarımı"],["ATOM","Maddenin temel yapı birimi"]],
+ [["KÖPRÜ","İki yakayı veya yolu birleştiren yapı"],["TÜNEL","Dağın veya yerin altından geçen yol"],["YOL","Ulaşımı sağlayan geçit"],["LİMAN","Gemilerin barındığı kıyı tesisi"],["İSTASYON","Trenlerin durduğu yer"]],
+ [["SİNEMA","Filmlerin gösterildiği sanat ve salon"],["OYUNCU","Bir rolü canlandıran sanatçı"],["YÖNETMEN","Filmin sanatsal üretimini yöneten kişi"],["PERDE","Sahnede veya salonda örtü"],["FİLM","Hareketli görüntülerden oluşan eser"]],
+ [["ADALET","Hakkın gözetilmesi ve hukuka uygunluk"],["YASA","Devletçe konulan bağlayıcı kural"],["MAHKEME","Davaların görüldüğü yargı yeri"],["HAKİM","Mahkemede karar veren yargıç"],["DELİL","Bir iddiayı destekleyen kanıt"]],
+ [["KAHVE","Kavrulmuş çekirdekten yapılan içecek"],["ÇAY","Demlenerek içilen sıcak içecek"],["SÜT","Memelilerden elde edilen besin"],["BAL","Arıların ürettiği tatlı besin"],["EKMEK","Un ve suyla yapılan temel yiyecek"]],
+ [["NEHİR","Yatağında akan büyük su"],["VADİ","Akarsuyun aşındırdığı uzun çukur alan"],["TEPE","Dağdan alçak doğal yükselti"],["OVA","Geniş ve düz tarım alanı"],["PLATO","Çevresine göre yüksek düzlüğe verilen ad"]],
+ [["GÖLGE","Işığın engellenmesiyle oluşan karanlık alan"],["RENK","Işığın gözde oluşturduğu algı"],["KOKU","Koku alma duyusuyla algılanan özellik"],["TAT","Dil ile algılanan duyum"],["SES","Titreşimlerin işitilebilir hâli"]]
+];
+const titles=["Mutfak","Ev Eşyaları","Edebiyat","Coğrafya","Meyveler","Şehirler","Hayvanlar","Sular","Okul","Gökyüzü","Futbol","Müzik","Zaman","Ulaşım","Sağlık","Doğa","Düşünce","Teknoloji","Matematik","Mutfak Ustalığı","Yönler","Tarih","İnsan Vücudu","Fizik","Ulaşım Yapıları","Sinema","Hukuk","İçecekler","Yeryüzü","Duyular"];
+const levels=WORDS.map((set,i)=>({id:"l"+(i+1),title:titles[i],difficulty:i<10?"Kolay":i<20?"Orta":"Zor",size:i<10?7:9,entries:set.map(([a,c])=>({answer:trUpper(a),clue:c}))}));
+let state={theme:"light",sound:true,vibe:true,completed:{}};
+try{const v=JSON.parse(localStorage.getItem(STORE)||"null");if(v)state={...state,...v}}catch(e){}
+let current=null,board=[],selected={r:0,c:0,dir:"H"},duel=false,turn=1,scores=[0,0],audio=null,toastTimer=null,clueChoice=0;
+const $=id=>document.getElementById(id);
+function persist(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){}}
+function toast(s){$("toast").textContent=s;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),1600)}
+function feedback(ok){if(state.sound){try{audio ||= new (window.AudioContext||window.webkitAudioContext)();if(audio.state==="suspended")audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.connect(g);g.connect(audio.destination);o.type=ok?"sine":"triangle";o.frequency.value=ok?660:180;g.gain.value=.07;o.start();o.stop(audio.currentTime+.12)}catch(e){}}if(!ok&&state.vibe&&navigator.vibrate)try{navigator.vibrate([35,25,35])}catch(e){}}
+function theme(){document.documentElement.dataset.theme=state.theme;$("themeBtn").textContent=state.theme==="dark"?"Açık":"Koyu"}
+function screen(name){["home","levels","settings"].forEach(x=>$(x).classList.toggle("active",x===name));$("game").classList.toggle("active",name==="game");$("duelBar").classList.toggle("on",name==="game"&&duel)}
+function cellsFor(w){return Array.from(w.answer).map((_,i)=>[w.dir==="H"?w.r:w.r+i,w.dir==="H"?w.c+i:w.c])}
+function canPlace(entries,w,r,c,dir,n){let chars=Array.from(w.answer);for(let i=0;i<chars.length;i++){let rr=dir==="H"?r:r+i,cc=dir==="H"?c+i:c;if(rr<0||cc<0||rr>=n||cc>=n)return false;let cell=entries[rr][cc];if(cell.answer&&cell.answer!==chars[i])return false;if(cell.answer&&cell.dirs.includes(dir))return false;}return true}
+function generateLayout(level){
+ const n=level.size, cells=Array.from({length:n},()=>Array.from({length:n},()=>({answer:"",value:"",locked:false,words:[],dirs:[],clues:[]})));
+ const placed=[];
+ const first=level.entries[0];let startR=Math.max(0,Math.floor(n/2)-2),startC=Math.max(0,Math.floor((n-first.answer.length)/2));
+ // Place first horizontal word centered.
+ function put(w,r,c,dir){w.r=r;w.c=c;w.dir=dir;cellsFor(w).forEach(([rr,cc],i)=>{let x=cells[rr][cc];x.answer=Array.from(w.answer)[i];x.words.push(w.id);if(!x.dirs.includes(dir))x.dirs.push(dir)});placed.push(w)}
+ put({...first,id:"w0"},startR,startC,"H");
+ for(let idx=1;idx<level.entries.length;idx++){
+  const ent=level.entries[idx],w={...ent,id:"w"+idx};let found=null;
+  // Search all crossings against already placed words; prioritize near board center.
+  const candidates=[];
+  for(const old of placed){const oldCells=cellsFor(old);for(let oi=0;oi<oldCells.length;oi++){const [or,oc]=oldCells[oi];
+   for(let j=0;j<w.answer.length;j++){if(w.answer[j]!==cells[or][oc].answer)continue;
+    const dir=old.dir==="H"?"V":"H";const r=dir==="V"?or-j:or,c=dir==="H"?oc-j:oc;
+    candidates.push({r,c,dir,dist:Math.abs(r-n/2)+Math.abs(c-n/2)});
+   }
+  }}
+  candidates.sort((a,b)=>a.dist-b.dist);
+  for(const p of candidates){if(canPlace(cells,w,p.r,p.c,p.dir,n)){found=p;break}}
+  if(found)put(w,found.r,found.c,found.dir);
+  else{
+   // Fallback: place a non-overlapping word in the opposite direction in a free lane.
+   let ok=false;for(let r=0;r<n&&!ok;r++)for(let c=0;c<n&&!ok;c++)for(const dir of ["V","H"]){if(canPlace(cells,w,r,c,dir,n)){put(w,r,c,dir);ok=true;break}}
+   if(!ok)throw new Error("Bulmaca yerleşemedi: "+w.answer);
+  }
+ }
+ // A clue square is immediately before each answer. Multiple clues can share one square.
+ for(const w of placed){let r=w.dir==="H"?w.r:w.r-1,c=w.dir==="H"?w.c-1:w.c;if(r>=0&&c>=0&&r<n&&c<n&&!cells[r][c].answer){cells[r][c].clues.push({id:w.id,arrow:w.dir==="H"?"→":"↓",text:w.clue});}}
+ // If clue squares overlap letters, keep the word playable; clue appears in clue bar when selected.
+ return {cells,words:placed};
+}
+function build(level){current=level;const built=generateLayout(level);board=built.cells;current.words=built.words;const first=current.words[0];selected={r:first.r,c:first.c,dir:first.dir};}
+function activeWord(){let x=board[selected.r]?.[selected.c];if(!x||!x.answer)return null;return current.words.find(w=>w.dir===selected.dir&&cellsFor(w).some(([r,c])=>r===selected.r&&c===selected.c))||current.words.find(w=>cellsFor(w).some(([r,c])=>r===selected.r&&c===selected.c))||null}
+function render(){
+ const n=current.size,grid=$("grid");grid.style.gridTemplateColumns=`repeat(${n},1fr)`;grid.innerHTML="";
+ const w=activeWord(),active=new Set(w?cellsFor(w).map(([r,c])=>r+","+c):[]);
+ $("clueText").textContent=w?`${w.dir==="H"?"→":"↓"} ${w.clue} · ${w.answer.length} harf`:"Bir harf kutusu seç";
+ for(let r=0;r<n;r++)for(let c=0;c<n;c++){
+  const x=board[r][c],el=document.createElement("button");el.type="button";el.className="cell";
+  if(!x.answer&&!x.clues.length){el.classList.add("block");el.disabled=true}
+  else if(!x.answer && x.clues.length){el.classList.add("clue");el.innerHTML=x.clues.map(q=>`<span class="part" data-word="${q.id}">${q.arrow} ${q.text}</span>`).join("");el.querySelectorAll(".part").forEach(part=>part.addEventListener("click",e=>{e.stopPropagation();const ww=current.words.find(z=>z.id===part.dataset.word);if(ww){selected={r:ww.r,c:ww.c,dir:ww.dir};render()}}));el.addEventListener("click",()=>{const clue=x.clues[clueChoice % x.clues.length];clueChoice++;const ww=current.words.find(z=>z.id===clue.id);selected={r:ww.r,c:ww.c,dir:ww.dir};render()})}
+  else {el.textContent=x.value;if(x.locked)el.classList.add("locked");if(active.has(r+","+c))el.classList.add("activeword");if(selected.r===r&&selected.c===c)el.classList.add("selected");el.addEventListener("click",()=>{if(selected.r===r&&selected.c===c){const other=activeWordAt(r,c,selected.dir==="H"?"V":"H");if(other)selected.dir=other.dir}else selected={r,c,dir:selectDirection(r,c)};render()})}
+  grid.appendChild(el);
+ }
+ if(duel){$("score1").textContent="Oyuncu 1: "+scores[0];$("score2").textContent="Oyuncu 2: "+scores[1];$("turn").textContent="Sıra: "+turn}
+}
+function activeWordAt(r,c,dir){return current.words.find(w=>w.dir===dir&&cellsFor(w).some(([rr,cc])=>rr===r&&cc===c))}
+function selectDirection(r,c){return activeWordAt(r,c,selected.dir)?.dir||activeWordAt(r,c,"H")?.dir||"V"}
+function moveNextCell(){const w=activeWord();if(!w)return;const cells=cellsFor(w),idx=cells.findIndex(([r,c])=>r===selected.r&&c===selected.c);for(let k=1;k<=cells.length;k++){let p=cells[(Math.max(idx,0)+k)%cells.length],x=board[p[0]][p[1]];if(!x.locked){selected={r:p[0],c:p[1],dir:w.dir};return}}}
+function verifyWord(w,quiet=false){const coords=cellsFor(w),all=coords.every(([r,c])=>board[r][c].value),correct=coords.every(([r,c],i)=>board[r][c].value===w.answer[i]);if(!all)return false;if(correct){const fresh=coords.some(([r,c])=>!board[r][c].locked);coords.forEach(([r,c])=>board[r][c].locked=true);if(fresh){feedback(true);if(duel)scores[turn-1]+=10;if(!quiet)toast("Doğru! Kelime kilitlendi.")}checkComplete();return true}else{if(!quiet){feedback(false);toast("Bu kelimede hatalı harf var.")}return false}}
+function checkComplete(){if(current.words.every(w=>cellsFor(w).every(([r,c],i)=>board[r][c].value===w.answer[i]))){state.completed[current.id]=true;persist();toast("Bölüm tamamlandı!");setTimeout(()=>{if(duel){toast(scores[0]===scores[1]?"Düello berabere!":`Kazanan: Oyuncu ${scores[0]>scores[1]?1:2}`)}},500)}}
+function enterLetter(k){let x=board[selected.r]?.[selected.c];if(!x||!x.answer)return;if(k==="⌫"){if(!x.locked)x.value="";render();return}if(k==="ENTER"){const w=activeWord();if(w)verifyWord(w);if(duel){turn=turn===1?2:1}step(1);return}if(x.locked){moveNextCell();render();return}x.value=trUpper(k);const w=activeWord();if(w)verifyWord(w,true);moveNextCell();render()}
+function step(delta){let w=activeWord(),idx=w?current.words.findIndex(x=>x.id===w.id):0;for(let k=1;k<=current.words.length;k++){let next=current.words[(idx+delta*k+current.words.length*2)%current.words.length];let coords=cellsFor(next);if(coords.some(([r,c])=>!board[r][c].locked)){selected={r:next.r,c:next.c,dir:next.dir};render();return}}selected={r:current.words[0].r,c:current.words[0].c,dir:current.words[0].dir};render()}
+function keyboard(){const rows=[["Q","W","E","R","T","Y","U","I","O","P","Ğ","Ü"],["A","S","D","F","G","H","J","K","L","Ş","İ"],["ENTER","Z","X","C","V","B","N","M","Ö","Ç","⌫"]];$("keyboard").innerHTML="";rows.forEach(row=>{let div=document.createElement("div");div.className="krow";row.forEach(k=>{let b=document.createElement("button");b.type="button";b.className="key"+(["ENTER","⌫"].includes(k)?" wide":"")+(k==="ENTER"?" enter":"");b.textContent=k==="ENTER"?"↵":k;b.addEventListener("click",()=>enterLetter(k));div.appendChild(b)});$("keyboard").appendChild(div)})}
+function start(level,duelMode=false){duel=duelMode;turn=1;scores=[0,0];build(level);$("headerTitle").textContent=level.title;screen("game");render()}
+function renderLevels(){$("levelList").innerHTML="";levels.forEach((l,i)=>{let b=document.createElement("button");b.className="level";b.innerHTML=`<span><b>${String(i+1).padStart(2,"0")}. ${l.title}</b><small>${l.difficulty} · ${l.size}×${l.size}</small></span><b>${state.completed[l.id]?"✓":"Oyna →"}</b>`;b.addEventListener("click",()=>start(l));$("levelList").appendChild(b)})}
+function dailyLevel(){let day=Math.floor(Date.now()/86400000);return levels[day%10]}
+$("homeBtn").onclick=()=>{$("headerTitle").textContent="ÇENGEL+";screen("home")};
+$("themeBtn").onclick=()=>{state.theme=state.theme==="dark"?"light":"dark";theme();persist()};
+$("dailyBtn").onclick=()=>start(dailyLevel());
+$("levelsBtn").onclick=()=>{renderLevels();$("headerTitle").textContent="Bölümler";screen("levels")};
+$("duelBtn").onclick=()=>start(levels[1],true);
+$("settingsBtn").onclick=()=>{$("headerTitle").textContent="Ayarlar";screen("settings")};
+$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
+$("hint").onclick=()=>{let x=board[selected.r]?.[selected.c];if(!x||!x.answer||x.locked)return;x.value=x.answer;x.locked=true;let w=activeWord();if(w)verifyWord(w,true);render();toast("Harf açıldı.")};
+$("check").onclick=()=>{let w=activeWord();if(w)verifyWord(w)};
+$("clear").onclick=()=>{let w=activeWord();if(!w)return;cellsFor(w).forEach(([r,c])=>{if(!board[r][c].locked)board[r][c].value=""});render()};
+$("soundBtn").onclick=()=>{state.sound=!state.sound;$("soundBtn").textContent=state.sound?"Açık":"Kapalı";persist()};
+$("vibeBtn").onclick=()=>{state.vibe=!state.vibe;$("vibeBtn").textContent=state.vibe?"Açık":"Kapalı";persist()};
+$("resetBtn").onclick=()=>{if(confirm("Tamamlanan bölüm kayıtları silinsin mi?")){state.completed={};persist();renderLevels();toast("Kayıtlar sıfırlandı.")}};
+window.addEventListener("keydown",e=>{if(!$("game").classList.contains("active"))return;if(e.key==="Enter"){e.preventDefault();enterLetter("ENTER")}else if(e.key==="Backspace"){e.preventDefault();enterLetter("⌫")}else{let k=trUpper(e.key);if(Array.from(k).length===1&&"ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ".includes(k)){e.preventDefault();enterLetter(k)}}});
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+theme();keyboard();$("soundBtn").textContent=state.sound?"Açık":"Kapalı";$("vibeBtn").textContent=state.vibe?"Açık":"Kapalı";
+// Self-check: reject any generated layout with conflicting intersections or out-of-bounds cells.
+for(const l of levels){const test=generateLayout(l);for(const w of test.words)for(const [r,c] of cellsFor(w)){if(r<0||c<0||r>=l.size||c>=l.size||test.cells[r][c].answer!==w.answer[cellsFor(w).findIndex(p=>p[0]===r&&p[1]===c)])throw new Error("Bulmaca doğrulama hatası: "+l.title)}}
+</script>
+</body></html>
