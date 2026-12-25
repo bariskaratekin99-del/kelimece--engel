@@ -54,9 +54,9 @@
       "id": "q0005",
       "category": "Genel kültür",
       "difficulty": "orta",
-      "clue": "Bir ülkeyi yöneten devlet başkanı",
-      "answer": "CUMHURBAŞKANI",
-      "answerLength": 13,
+      "clue": "Ülke yönetiminin başındaki kişi",
+      "answer": "LİDER",
+      "answerLength": 5,
       "source": "original"
     },
     {
@@ -109,17 +109,17 @@
       "category": "Dil ve edebiyat",
       "difficulty": "orta",
       "clue": "Bir sözcüğün anlamca karşıtı",
-      "answer": "ZITANLAM",
-      "answerLength": 8,
+      "answer": "KARŞIT",
+      "answerLength": 6,
       "source": "original"
     },
     {
       "id": "q0012",
       "category": "Dil ve edebiyat",
       "difficulty": "orta",
-      "clue": "Bir sözcüğün aynı ya da yakın anlamlı karşılığı",
-      "answer": "EŞANLAM",
-      "answerLength": 7,
+      "clue": "Anlamca birbirine yakın olan",
+      "answer": "BENZER",
+      "answerLength": 6,
       "source": "original"
     },
     {
@@ -145,8 +145,8 @@
       "category": "Dil ve edebiyat",
       "difficulty": "zor",
       "clue": "Olayları anlatan edebî tür",
-      "answer": "NARRATİF",
-      "answerLength": 8,
+      "answer": "ÖYKÜ",
+      "answerLength": 4,
       "source": "original"
     },
     {
@@ -297,9 +297,9 @@
       "id": "q0032",
       "category": "Bilim ve doğa",
       "difficulty": "orta",
-      "clue": "Bitkilerin ışık kullanarak besin üretme süreci",
-      "answer": "FOTOSENTEZ",
-      "answerLength": 10,
+      "clue": "Bitkilere yeşil rengini veren pigment",
+      "answer": "KLOROFİL",
+      "answerLength": 8,
       "source": "original"
     },
     {
@@ -441,9 +441,9 @@
       "id": "q0048",
       "category": "Günlük yaşam",
       "difficulty": "orta",
-      "clue": "Giysilerin yıkandığı ev aleti",
-      "answer": "ÇAMAŞIRMAKİNESİ",
-      "answerLength": 15,
+      "clue": "Yıkanmak üzere biriktirilen giysiler",
+      "answer": "ÇAMAŞIR",
+      "answerLength": 7,
       "source": "original"
     },
     {
@@ -765,9 +765,9 @@
       "id": "q0084",
       "category": "Sağlık",
       "difficulty": "zor",
-      "clue": "Vücudun hastalıklara karşı savunma sistemi",
-      "answer": "BAĞIŞIKLIK",
-      "answerLength": 10,
+      "clue": "Vücudun mikroplara karşı korunma işi",
+      "answer": "SAVUNMA",
+      "answerLength": 7,
       "source": "original"
     },
     {
