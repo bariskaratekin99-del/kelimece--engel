@@ -228,7 +228,29 @@ function activeWordAt(r,c,dir){return current.words.find(w=>w.dir===dir&&cellsFo
 function selectDirection(r,c){return activeWordAt(r,c,selected.dir)?.dir||activeWordAt(r,c,"H")?.dir||"V"}
 function moveNextCell(){const w=activeWord();if(!w)return;const cells=cellsFor(w),idx=cells.findIndex(([r,c])=>r===selected.r&&c===selected.c);for(let k=1;k<=cells.length;k++){let p=cells[(Math.max(idx,0)+k)%cells.length],x=board[p[0]][p[1]];if(!x.locked){selected={r:p[0],c:p[1],dir:w.dir};return}}}
 function verifyWord(w,quiet=false){const coords=cellsFor(w),all=coords.every(([r,c])=>board[r][c].value),correct=coords.every(([r,c],i)=>board[r][c].value===w.answer[i]);if(!all)return false;if(correct){const fresh=coords.some(([r,c])=>!board[r][c].locked);coords.forEach(([r,c])=>board[r][c].locked=true);if(fresh){state.stats.wordsSolved++;persist();feedback(true);if(duel)scores[turn-1]+=10;if(!quiet)toast("Doğru! Kelime kilitlendi.")}checkComplete();return true}else{if(!quiet){feedback(false);toast("Bu kelimede hatalı harf var.")}return false}}
-function checkComplete(){if(current.words.every(w=>cellsFor(w).every(([r,c],i)=>board[r][c].value===w.answer[i]))&&!state.completed[current.id]){state.completed[current.id]=true;const elapsed=Math.max(1,Math.round((Date.now()-(startedAt||Date.now()))/1000));state.bestTimes=state.bestTimes||{};if(!state.bestTimes[current.id]||elapsed<state.bestTimes[current.id])state.bestTimes[current.id]=elapsed;if(String(current.id).startsWith("daily-")){const today=Math.floor(Date.now()/86400000),last=Number(state.lastDailyDay);state.dailyStreak=last===today?Number(state.dailyStreak||1):last===today-1?Number(state.dailyStreak||0)+1:1;state.lastDailyDay=today;state.dailyCompletions=Number(state.dailyCompletions||0)+1;}persist();toast("Bölüm tamamlandı!");setTimeout(()=>{if(duel){toast(scores[0]===scores[1]?"Düello berabere!":`Kazanan: Oyuncu ${scores[0]>scores[1]?1:2}`)}},500)}}
+function checkComplete(){
+ const complete=current.words.every(w=>cellsFor(w).every(([r,c],i)=>board[r][c].value===w.answer[i]));
+ if(!complete)return;
+ const id=current.id,firstCompletion=!state.completed[id],elapsed=Math.max(1,Math.round((Date.now()-(startedAt||Date.now()))/1000));
+ state.bestTimes=state.bestTimes||{};
+ const isNewRecord=!state.bestTimes[id]||elapsed<state.bestTimes[id];
+ if(isNewRecord)state.bestTimes[id]=elapsed;
+ if(firstCompletion){
+  state.completed[id]=true;
+  if(String(id).startsWith("daily-")){
+   const today=Math.floor(Date.now()/86400000),last=Number(state.lastDailyDay);
+   state.dailyStreak=last===today?Number(state.dailyStreak||1):last===today-1?Number(state.dailyStreak||0)+1:1;
+   state.lastDailyDay=today;
+   state.dailyCompletions=Number(state.dailyCompletions||0)+1;
+  }
+  persist();
+  toast("Bölüm tamamlandı!");
+  setTimeout(()=>{if(duel)toast(scores[0]===scores[1]?"Düello berabere!":`Kazanan: Oyuncu ${scores[0]>scores[1]?1:2}`)},500);
+ }else if(isNewRecord){
+  persist();
+  toast("Yeni kişisel rekor!");
+ }
+}
 function enterLetter(k){let x=board[selected.r]?.[selected.c];if(!x||!x.answer)return;if(k==="⌫"){if(!x.locked)x.value="";render();return}if(k==="ENTER"){const w=activeWord();if(w)verifyWord(w);if(duel){turn=turn===1?2:1}step(1);return}if(x.locked){moveNextCell();render();return}x.value=trUpper(k);const w=activeWord();if(w)verifyWord(w,true);moveNextCell();render()}
 function step(delta){let w=activeWord(),idx=w?current.words.findIndex(x=>x.id===w.id):0;for(let k=1;k<=current.words.length;k++){let next=current.words[(idx+delta*k+current.words.length*2)%current.words.length];let coords=cellsFor(next);if(coords.some(([r,c])=>!board[r][c].locked)){selected={r:next.r,c:next.c,dir:next.dir};render();return}}selected={r:current.words[0].r,c:current.words[0].c,dir:current.words[0].dir};render()}
 function keyboard(){const rows=[["Q","W","E","R","T","Y","U","I","O","P","Ğ","Ü"],["A","S","D","F","G","H","J","K","L","Ş","İ"],["ENTER","Z","X","C","V","B","N","M","Ö","Ç","⌫"]];$("keyboard").innerHTML="";rows.forEach(row=>{let div=document.createElement("div");div.className="krow";row.forEach(k=>{let b=document.createElement("button");b.type="button";b.className="key"+(["ENTER","⌫"].includes(k)?" wide":"")+(k==="ENTER"?" enter":"");b.textContent=k==="ENTER"?"↵":k;b.addEventListener("click",()=>enterLetter(k));div.appendChild(b)});$("keyboard").appendChild(div)})}
