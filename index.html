@@ -140,7 +140,7 @@ function generateLayout(level){
  for(const ch of source.map(x=>x.answer).join("|")){seed^=ch.charCodeAt(0);seed=Math.imul(seed,16777619)}
  const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
  let best=null;
- const attempts=Math.max(140,source.length*45);
+ const attempts=Math.max(700,source.length*140);
  for(let attempt=0;attempt<attempts;attempt++){
   const cells=Array.from({length:n},()=>Array.from({length:n},()=>({answer:"",value:"",locked:false,words:[],dirs:[],clues:[]})));
   const placed=[];
