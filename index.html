@@ -101,7 +101,7 @@ const WORDS=[
  [["GÜNEŞ","Dünyaya ışık ve ısı veren yıldız"],["GÖK","Dünya'nın üzerinde görünen boşluk"],["YILDIZ","Gece gökyüzünde parlayan gök cismi"],["BULUT","Gökyüzündeki su damlacığı topluluğu"],["GEZEGEN","Bir yıldız çevresinde dolanan gök cismi"]],
  [["FUTBOL","Ayakla oynanan takım sporu"],["KALE","Futbolda topun sokulmaya çalışıldığı yer"],["GOL","Topun kaleye girmesiyle kazanılan sayı"],["HAKEM","Oyunu kurallara göre yöneten kişi"],["FORMA","Sporcunun giydiği takım giysisi"]],
  [["MÜZİK","Seslerin ritim ve ezgiyle düzenlenmesi"],["NOTA","Müzik sesini gösteren işaret"],["ŞARKI","Sözlü müzik eseri"],["RİTİM","Seslerin düzenli vuruş akışı"],["SAZ","Telli geleneksel çalgı"]],
- [["SAAT","Zamanı gösteren araç"],["TAKVİM","Günleri ve ayları gösteren çizelge"],["HAFTA","Yedi günlük zaman dilimi"],["SABAH","Günün ilk bölümü"],["GECE","Güneş battıktan sonraki zaman"]],
+ [["SAAT","Zamanı gösteren araç"],["TAKVİM","Günleri ve ayları gösteren çizelge"],["HAFTA","Yedi günlük zaman dilimi"],["SABAH","Günün ilk bölümü"],["AY","Dünya’nın çevresinde dolanan doğal uydu"]],
  [["TREN","Ray üzerinde ilerleyen taşıt"],["GEMİ","Denizde yolcu veya yük taşıtı"],["UÇAK","Havada yolcu taşıyan araç"],["OTOBÜS","Çok sayıda yolcu taşıyan kara taşıtı"],["VAPUR","Deniz yolcu taşıtı"]],
  [["DOKTOR","Hastalıkları teşhis ve tedavi eden kişi"],["HEKİM","Doktorun diğer adı"],["HEMŞİRE","Hastaya bakım veren sağlık çalışanı"],["ECZANE","İlaç satılan sağlık işletmesi"],["İLAÇ","Hastalığın tedavisinde kullanılan madde"]],
  [["ORMAN","Ağaçlarla kaplı geniş alan"],["AĞAÇ","Gövdesi ve dalları olan bitki"],["ÇİÇEK","Bitkinin renkli üreme organı"],["TOPRAK","Bitkilerin kök saldığı yüzey"],["TOHUM","Yeni bitkiyi oluşturan yapı"]],
@@ -116,12 +116,12 @@ const WORDS=[
  [["KÖPRÜ","İki yakayı veya yolu birleştiren yapı"],["TÜNEL","Dağın veya yerin altından geçen yol"],["YOL","Ulaşımı sağlayan geçit"],["LİMAN","Gemilerin barındığı kıyı tesisi"],["İSTASYON","Trenlerin durduğu yer"]],
  [["SİNEMA","Filmlerin gösterildiği sanat ve salon"],["OYUNCU","Bir rolü canlandıran sanatçı"],["YÖNETMEN","Filmin sanatsal üretimini yöneten kişi"],["PERDE","Sahnede veya salonda örtü"],["FİLM","Hareketli görüntülerden oluşan eser"]],
  [["ADALET","Hakkın gözetilmesi ve hukuka uygunluk"],["YASA","Devletçe konulan bağlayıcı kural"],["MAHKEME","Davaların görüldüğü yargı yeri"],["HAKİM","Mahkemede karar veren yargıç"],["DELİL","Bir iddiayı destekleyen kanıt"]],
- [["KAHVE","Kavrulmuş çekirdekten yapılan içecek"],["ÇAY","Demlenerek içilen sıcak içecek"],["SÜT","Memelilerden elde edilen besin"],["BAL","Arıların ürettiği tatlı besin"],["EKMEK","Un ve suyla yapılan temel yiyecek"]],
+ [["KAHVE","Kavrulmuş çekirdekten yapılan içecek"],["ÇAY","Demlenerek içilen sıcak içecek"],["KAKAO","Kakao çekirdeğinden hazırlanan sıcak içecek"],["BAL","Arıların ürettiği tatlı besin"],["EKMEK","Un ve suyla yapılan temel yiyecek"]],
  [["NEHİR","Yatağında akan büyük su"],["VADİ","Akarsuyun aşındırdığı uzun çukur alan"],["TEPE","Dağdan alçak doğal yükselti"],["OVA","Geniş ve düz tarım alanı"],["PLATO","Çevresine göre yüksek düzlüğe verilen ad"]],
- [["GÖLGE","Işığın engellenmesiyle oluşan karanlık alan"],["RENK","Işığın gözde oluşturduğu algı"],["KOKU","Koku alma duyusuyla algılanan özellik"],["TAT","Dil ile algılanan duyum"],["SES","Titreşimlerin işitilebilir hâli"]]
+ [["GÖLGE","Işığın engellenmesiyle oluşan karanlık alan"],["RENK","Işığın gözde oluşturduğu algı"],["KOKU","Koku alma duyusuyla algılanan özellik"],["DUYU","Görme, işitme ve tatma gibi algılama yetisi"],["SES","Titreşimlerin işitilebilir hâli"]]
 ];
 const titles=["Mutfak","Ev Eşyaları","Edebiyat","Coğrafya","Meyveler","Şehirler","Hayvanlar","Sular","Okul","Gökyüzü","Futbol","Müzik","Zaman","Ulaşım","Sağlık","Doğa","Düşünce","Teknoloji","Matematik","Mutfak Ustalığı","Yönler","Tarih","İnsan Vücudu","Fizik","Ulaşım Yapıları","Sinema","Hukuk","İçecekler","Yeryüzü","Duyular"];
-const levels=WORDS.map((set,i)=>({id:"l"+(i+1),title:titles[i],difficulty:i<10?"Kolay":i<20?"Orta":"Zor",size:i<10?7:9,entries:set.map(([a,c])=>({answer:trUpper(a),clue:c}))}));
+const levels=WORDS.map((set,i)=>({id:"l"+(i+1),title:titles[i],difficulty:i<10?"Kolay":i<20?"Orta":"Zor",size:i<10?8:10,entries:set.map(([a,c])=>({answer:trUpper(a),clue:c}))}));
 let state={theme:"dark",accent:"amber",sound:true,vibe:true,completed:{},stats:{gamesStarted:0,wordsSolved:0,hintsUsed:0},playerName:"",avatar:"🦊",onboarded:false,tutorialDone:false};
 try{const v=JSON.parse(localStorage.getItem(STORE)||"null");if(v)state={...state,...v}}catch(e){}
 state.stats={gamesStarted:0,wordsSolved:0,hintsUsed:0,...(state.stats||{})};
