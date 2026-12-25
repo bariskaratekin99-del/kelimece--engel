@@ -88,6 +88,7 @@ h1{font-size:23px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;line-hei
 "use strict";
 const STORE="cengel_plus_v62";
 const trUpper=s=>String(s).toLocaleUpperCase("tr-TR").normalize("NFC");
+function localDayNumber(){const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);}
 const WORDS=[
  [["DEMLİK","Çay demlenen kap"],["KAŞIK","Yemek karıştırma aracı"],["BIÇAK","Kesici mutfak gereci"],["KASE","Çorba içilen kap"],["FIRIN","Yemek pişirme bölmesi"]],
  [["KAPI","Odaya giriş bölmesi"],["KASA","Para veya değerli eşya kutusu"],["HALI","Yere serilen dokuma"],["LAMBA","Işık veren ev eşyası"],["KOLTUK","Üzerine oturulan mobilya"]],
@@ -240,7 +241,7 @@ function checkComplete(){
  if(firstCompletion){
   state.completed[id]=true;
   if(String(id).startsWith("daily-")){
-   const today=Math.floor(Date.now()/86400000),last=Number(state.lastDailyDay);
+   const today=localDayNumber(),last=Number(state.lastDailyDay);
    state.dailyStreak=last===today?Number(state.dailyStreak||1):last===today-1?Number(state.dailyStreak||0)+1:1;
    state.lastDailyDay=today;
    state.dailyCompletions=Number(state.dailyCompletions||0)+1;
@@ -262,7 +263,7 @@ const tutorialSteps=[["İpucunu oku","Her kelimenin başlangıcında bir ipucu b
 function renderTutorial(){const t=tutorialSteps[tutorialStep];$("tutorialCount").textContent=(tutorialStep+1)+"/3";$("tutorialTitle").textContent=t[0];$("tutorialText").textContent=t[1];$("tutorialDemo").textContent=t[2];$("tutorialTip").textContent=t[3];$("tutorialNext").textContent=tutorialStep===2?"Oyuna başla":"Sonraki"}
 function showTutorial(){tutorialStep=0;renderTutorial();$("headerTitle").textContent="Öğretici";screen("tutorial")}
 function finishTutorial(){state.tutorialDone=true;persist();$("headerTitle").textContent="ÇENGEL+";screen("home")}
-function renderProgress(){const done=levels.filter(l=>!!state.completed[l.id]).length,dailyDone=Number(state.dailyCompletions||0),streak=Number(state.dailyStreak||0),best=Object.values(state.bestTimes||{}).filter(Number.isFinite).sort((a,b)=>a-b)[0],bestLabel=best===undefined?"—":Math.floor(best/60)+":"+String(best%60).padStart(2,"0");$("progressCount").textContent=done+"/30";$("progressFill").style.width=(done/30*100)+"%";$("journeyCaption").textContent=done===30?"Tüm yıldızlar senin. Kelime ustası oldun!":done+" bölüm tamamlandı · Sıradaki hedef: "+(done+1)+". bölüm";$("constellation").innerHTML="";levels.forEach((l,i)=>{const complete=!!state.completed[l.id],next=!complete&&levels.slice(0,i).every(x=>state.completed[x.id]),b=document.createElement("button");b.className="star-node"+(complete?" done":next?" next":"");b.style.gridRow=String(Math.floor(i/3)+1);const col=i%3;b.style.gridColumn=String(Math.floor(i/3)%2===0?col+1:3-col);b.innerHTML=(complete?"★":String(i+1))+(next?'<small>▶</small>':"");b.title=l.title+(complete?" · Tamamlandı":next?" · Sıradaki keşif":" · Önceki bölümü tamamla");b.setAttribute("aria-label",l.title+(complete?" tamamlandı":next?" sıradaki bölüm":" kilitli"));b.disabled=!complete&&!next;b.onclick=()=>{if(complete||next)start(l)};$("constellation").appendChild(b)});const badges=[["🌱","İlk Adım",done>=1],["⭐","Beş Yıldız",done>=5],["🏅","On Bölüm",done>=10],["🏆","Usta Çözücü",done>=20],["👑","Kelime Efsanesi",done>=30],["🔥","Günlük Kaşif",!!state.completed["daily-"+Math.floor(Date.now()/86400000)]]];$("badgeList").innerHTML=badges.map(x=>'<div class="badge-item '+(x[2]?"earned":"")+'"><strong>'+(x[2]?x[0]:"🔒")+'</strong>'+x[1]+'</div>').join("");$("statsText").textContent=done+" / 30 bölüm · "+state.stats.wordsSolved+" kelime çözüldü · "+state.stats.gamesStarted+" oyun başlatıldı · "+state.stats.hintsUsed+" harf ipucu kullanıldı · "+dailyDone+" günlük bulmaca tamamlandı · En hızlı çözüm: "+bestLabel+".";$("dailyStreakFill").style.width=Math.min(100,streak/7*100)+"%";$("dailyStreakText").textContent="Günlük seri: "+streak+" gün · 7 günlük hedefe "+Math.min(streak,7)+"/7"}
+function renderProgress(){const done=levels.filter(l=>!!state.completed[l.id]).length,dailyDone=Number(state.dailyCompletions||0),streak=Number(state.dailyStreak||0),best=Object.values(state.bestTimes||{}).filter(Number.isFinite).sort((a,b)=>a-b)[0],bestLabel=best===undefined?"—":Math.floor(best/60)+":"+String(best%60).padStart(2,"0");$("progressCount").textContent=done+"/30";$("progressFill").style.width=(done/30*100)+"%";$("journeyCaption").textContent=done===30?"Tüm yıldızlar senin. Kelime ustası oldun!":done+" bölüm tamamlandı · Sıradaki hedef: "+(done+1)+". bölüm";$("constellation").innerHTML="";levels.forEach((l,i)=>{const complete=!!state.completed[l.id],next=!complete&&levels.slice(0,i).every(x=>state.completed[x.id]),b=document.createElement("button");b.className="star-node"+(complete?" done":next?" next":"");b.style.gridRow=String(Math.floor(i/3)+1);const col=i%3;b.style.gridColumn=String(Math.floor(i/3)%2===0?col+1:3-col);b.innerHTML=(complete?"★":String(i+1))+(next?'<small>▶</small>':"");b.title=l.title+(complete?" · Tamamlandı":next?" · Sıradaki keşif":" · Önceki bölümü tamamla");b.setAttribute("aria-label",l.title+(complete?" tamamlandı":next?" sıradaki bölüm":" kilitli"));b.disabled=!complete&&!next;b.onclick=()=>{if(complete||next)start(l)};$("constellation").appendChild(b)});const badges=[["🌱","İlk Adım",done>=1],["⭐","Beş Yıldız",done>=5],["🏅","On Bölüm",done>=10],["🏆","Usta Çözücü",done>=20],["👑","Kelime Efsanesi",done>=30],["🔥","Günlük Kaşif",!!state.completed["daily-"+localDayNumber()]]];$("badgeList").innerHTML=badges.map(x=>'<div class="badge-item '+(x[2]?"earned":"")+'"><strong>'+(x[2]?x[0]:"🔒")+'</strong>'+x[1]+'</div>').join("");$("statsText").textContent=done+" / 30 bölüm · "+state.stats.wordsSolved+" kelime çözüldü · "+state.stats.gamesStarted+" oyun başlatıldı · "+state.stats.hintsUsed+" harf ipucu kullanıldı · "+dailyDone+" günlük bulmaca tamamlandı · En hızlı çözüm: "+bestLabel+".";$("dailyStreakFill").style.width=Math.min(100,streak/7*100)+"%";$("dailyStreakText").textContent="Günlük seri: "+streak+" gün · 7 günlük hedefe "+Math.min(streak,7)+"/7"}
 function start(level,duelMode=false){duel=duelMode;turn=1;scores=[0,0];gameFinished=false;startedAt=Date.now();state.stats.gamesStarted++;persist();build(level);$("headerTitle").textContent=level.title;screen("game");render()}
 function renderLevels(){$("levelList").innerHTML="";levels.forEach((l,i)=>{let b=document.createElement("button");b.className="level";b.innerHTML=`<span><b>${String(i+1).padStart(2,"0")}. ${l.title}</b><small>${l.difficulty} · ${l.size}×${l.size}</small></span><b>${state.completed[l.id]?"✓":"Oyna →"}</b>`;b.addEventListener("click",()=>start(l));$("levelList").appendChild(b)})}
 let questionBank=null;
@@ -272,7 +273,7 @@ async function loadQuestionBank(){
  catch(error){console.warn("ÇENGEL+ soru bankası:",error);return null}
 }
 function dailyLevelFromBank(bank){
- const day=Math.floor(Date.now()/86400000),baseSeed=(day+20261225)>>>0;
+ const day=localDayNumber(),baseSeed=(day+20261225)>>>0;
  for(let attempt=0;attempt<100;attempt++){
   const pool=[...bank];let x=(baseSeed+Math.imul(attempt+1,2654435761))>>>0;
   for(let i=pool.length-1;i>0;i--){x=(Math.imul(x,1664525)+1013904223)>>>0;const j=x%(i+1);[pool[i],pool[j]]=[pool[j],pool[i]]}
@@ -288,7 +289,7 @@ function dailyLevelFromBank(bank){
 async function startDaily(){
  const bank=await loadQuestionBank();
  if(bank){try{start(dailyLevelFromBank(bank));return}catch(error){console.error("Günlük bulmaca üretilemedi:",error)}}
- const day=Math.floor(Date.now()/86400000),fallback={...levels[day%10],id:"daily-"+day,title:"Günlük Mini",difficulty:"Günlük"};start(fallback);toast("Çevrimdışı yedek bulmaca açıldı.")
+ const day=localDayNumber(),fallback={...levels[day%10],id:"daily-"+day,title:"Günlük Mini",difficulty:"Günlük"};start(fallback);toast("Çevrimdışı yedek bulmaca açıldı.")
 }
 $("homeBtn").onclick=()=>{$("headerTitle").textContent="ÇENGEL+";screen("home")};
 $("themeBtn").onclick=()=>{state.theme=state.theme==="dark"?"light":"dark";theme();persist()};
