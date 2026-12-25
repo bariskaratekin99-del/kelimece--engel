@@ -5,12 +5,12 @@
   "description": "Özgün olarak hazırlanmış, elle kontrol edilmek üzere tasarlanmış Türkçe çengel bulmaca ipucu-cevap havuzu. Harfler Türkçe alfabe ve NFC normalizasyonuyla saklanır.",
   "licenseNote": "Bu içerik ÇENGEL+ için özgün hazırlanmıştır; üçüncü taraf bulmaca kitaplarından veya oyunlarından toplu kopya değildir.",
   "stats": {
-    "total": 103,
-    "categories": 19,
+    "total": 325,
+    "categories": 68,
     "difficulty": {
-      "kolay": 38,
-      "orta": 43,
-      "zor": 22
+      "kolay": 113,
+      "orta": 110,
+      "zor": 102
     }
   },
   "questions": [
@@ -939,6 +939,2004 @@
       "clue": "Bir eseri tek sesli olarak söyleme",
       "answer": "SOLO",
       "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0104",
+      "category": "Mutfak",
+      "difficulty": "kolay",
+      "clue": "Çay demlenen kap",
+      "answer": "DEMLİK",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0105",
+      "category": "Mutfak",
+      "difficulty": "kolay",
+      "clue": "Yemek karıştırma aracı",
+      "answer": "KAŞIK",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0106",
+      "category": "Mutfak",
+      "difficulty": "kolay",
+      "clue": "Kesici mutfak gereci",
+      "answer": "BIÇAK",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0107",
+      "category": "Mutfak",
+      "difficulty": "kolay",
+      "clue": "Çorba içilen kap",
+      "answer": "KASE",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0108",
+      "category": "Mutfak",
+      "difficulty": "kolay",
+      "clue": "Yemek pişirme bölmesi",
+      "answer": "FIRIN",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0109",
+      "category": "Ev Eşyaları",
+      "difficulty": "kolay",
+      "clue": "Odaya giriş bölmesi",
+      "answer": "KAPI",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0110",
+      "category": "Ev Eşyaları",
+      "difficulty": "kolay",
+      "clue": "Para veya değerli eşya kutusu",
+      "answer": "KASA",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0111",
+      "category": "Ev Eşyaları",
+      "difficulty": "kolay",
+      "clue": "Işık veren ev eşyası",
+      "answer": "LAMBA",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0112",
+      "category": "Ev Eşyaları",
+      "difficulty": "kolay",
+      "clue": "Üzerine oturulan mobilya",
+      "answer": "KOLTUK",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0113",
+      "category": "Edebiyat",
+      "difficulty": "kolay",
+      "clue": "Uzun kurmaca düzyazı eseri",
+      "answer": "ROMAN",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0114",
+      "category": "Edebiyat",
+      "difficulty": "kolay",
+      "clue": "Dize sonlarındaki ses benzerliği",
+      "answer": "UYAK",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0115",
+      "category": "Coğrafya",
+      "difficulty": "kolay",
+      "clue": "Yağışın çok az olduğu kurak bölge",
+      "answer": "ÇÖL",
+      "answerLength": 3,
+      "source": "original"
+    },
+    {
+      "id": "q0116",
+      "category": "Meyveler",
+      "difficulty": "kolay",
+      "clue": "Ağaçta yetişen yuvarlak meyve",
+      "answer": "ELMA",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0117",
+      "category": "Meyveler",
+      "difficulty": "kolay",
+      "clue": "Saplı, tatlı bir yaz meyvesi",
+      "answer": "ARMUT",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0118",
+      "category": "Meyveler",
+      "difficulty": "kolay",
+      "clue": "Salkım hâlinde yetişen meyve",
+      "answer": "ÜZÜM",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0119",
+      "category": "Meyveler",
+      "difficulty": "kolay",
+      "clue": "Kırmızı çekirdekli yaz meyvesi",
+      "answer": "KİRAZ",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0120",
+      "category": "Meyveler",
+      "difficulty": "kolay",
+      "clue": "İçi çok sayıda küçük tohumlu meyve",
+      "answer": "İNCİR",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0121",
+      "category": "Şehirler",
+      "difficulty": "kolay",
+      "clue": "Ege kıyısındaki büyük kent",
+      "answer": "İZMİR",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0122",
+      "category": "Şehirler",
+      "difficulty": "kolay",
+      "clue": "Uludağ'ın eteklerindeki şehir",
+      "answer": "BURSA",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0123",
+      "category": "Şehirler",
+      "difficulty": "kolay",
+      "clue": "Doğu Anadolu'daki gölün adıyla anılan il",
+      "answer": "VAN",
+      "answerLength": 3,
+      "source": "original"
+    },
+    {
+      "id": "q0124",
+      "category": "Şehirler",
+      "difficulty": "kolay",
+      "clue": "Bodrum ve Fethiye'nin bulunduğu il",
+      "answer": "MUĞLA",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0125",
+      "category": "Hayvanlar",
+      "difficulty": "kolay",
+      "clue": "Binilen güçlü memeli",
+      "answer": "AT",
+      "answerLength": 2,
+      "source": "original"
+    },
+    {
+      "id": "q0126",
+      "category": "Hayvanlar",
+      "difficulty": "kolay",
+      "clue": "Solungaçla nefes alan su canlısı",
+      "answer": "BALIK",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0127",
+      "category": "Sular",
+      "difficulty": "kolay",
+      "clue": "Tuzlu geniş su kütlesi",
+      "answer": "DENİZ",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0128",
+      "category": "Sular",
+      "difficulty": "kolay",
+      "clue": "Büyük akarsu",
+      "answer": "IRMAK",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0129",
+      "category": "Sular",
+      "difficulty": "kolay",
+      "clue": "Bulutlardan düşen su damlaları",
+      "answer": "YAĞMUR",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0130",
+      "category": "Okul",
+      "difficulty": "kolay",
+      "clue": "Okulda öğrenilen konu veya çalışma",
+      "answer": "DERS",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0131",
+      "category": "Okul",
+      "difficulty": "kolay",
+      "clue": "Kalem izini yok eden araç",
+      "answer": "SİLGİ",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0132",
+      "category": "Okul",
+      "difficulty": "kolay",
+      "clue": "Eşya taşımaya yarayan kap",
+      "answer": "ÇANTA",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0133",
+      "category": "Okul",
+      "difficulty": "kolay",
+      "clue": "Basılı veya dijital eser",
+      "answer": "KİTAP",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0134",
+      "category": "Gökyüzü",
+      "difficulty": "kolay",
+      "clue": "Dünya'nın üzerinde görünen boşluk",
+      "answer": "GÖK",
+      "answerLength": 3,
+      "source": "original"
+    },
+    {
+      "id": "q0135",
+      "category": "Gökyüzü",
+      "difficulty": "kolay",
+      "clue": "Gece gökyüzünde parlayan gök cismi",
+      "answer": "YILDIZ",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0136",
+      "category": "Gökyüzü",
+      "difficulty": "kolay",
+      "clue": "Gökyüzündeki su damlacığı topluluğu",
+      "answer": "BULUT",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0137",
+      "category": "Gökyüzü",
+      "difficulty": "kolay",
+      "clue": "Bir yıldız çevresinde dolanan gök cismi",
+      "answer": "GEZEGEN",
+      "answerLength": 7,
+      "source": "original"
+    },
+    {
+      "id": "q0138",
+      "category": "Futbol",
+      "difficulty": "orta",
+      "clue": "Futbolda topun sokulmaya çalışıldığı yer",
+      "answer": "KALE",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0139",
+      "category": "Futbol",
+      "difficulty": "orta",
+      "clue": "Oyunu kurallara göre yöneten kişi",
+      "answer": "HAKEM",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0140",
+      "category": "Futbol",
+      "difficulty": "orta",
+      "clue": "Sporcunun giydiği takım giysisi",
+      "answer": "FORMA",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0141",
+      "category": "Müzik",
+      "difficulty": "orta",
+      "clue": "Seslerin ritim ve ezgiyle düzenlenmesi",
+      "answer": "MÜZİK",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0142",
+      "category": "Müzik",
+      "difficulty": "orta",
+      "clue": "Sözlü müzik eseri",
+      "answer": "ŞARKI",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0143",
+      "category": "Zaman",
+      "difficulty": "orta",
+      "clue": "Günleri ve ayları gösteren çizelge",
+      "answer": "TAKVİM",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0144",
+      "category": "Zaman",
+      "difficulty": "orta",
+      "clue": "Yedi günlük zaman dilimi",
+      "answer": "HAFTA",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0145",
+      "category": "Zaman",
+      "difficulty": "orta",
+      "clue": "Günün ilk bölümü",
+      "answer": "SABAH",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0146",
+      "category": "Zaman",
+      "difficulty": "orta",
+      "clue": "Dünya’nın çevresinde dolanan doğal uydu",
+      "answer": "AY",
+      "answerLength": 2,
+      "source": "original"
+    },
+    {
+      "id": "q0147",
+      "category": "Ulaşım",
+      "difficulty": "orta",
+      "clue": "Havada yolcu taşıyan araç",
+      "answer": "UÇAK",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0148",
+      "category": "Ulaşım",
+      "difficulty": "orta",
+      "clue": "Çok sayıda yolcu taşıyan kara taşıtı",
+      "answer": "OTOBÜS",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0149",
+      "category": "Ulaşım",
+      "difficulty": "orta",
+      "clue": "Deniz yolcu taşıtı",
+      "answer": "VAPUR",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0150",
+      "category": "Sağlık",
+      "difficulty": "orta",
+      "clue": "Doktorun diğer adı",
+      "answer": "HEKİM",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0151",
+      "category": "Sağlık",
+      "difficulty": "orta",
+      "clue": "Hastaya bakım veren sağlık çalışanı",
+      "answer": "HEMŞİRE",
+      "answerLength": 7,
+      "source": "original"
+    },
+    {
+      "id": "q0152",
+      "category": "Sağlık",
+      "difficulty": "orta",
+      "clue": "Hastalığın tedavisinde kullanılan madde",
+      "answer": "İLAÇ",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0153",
+      "category": "Doğa",
+      "difficulty": "orta",
+      "clue": "Ağaçlarla kaplı geniş alan",
+      "answer": "ORMAN",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0154",
+      "category": "Doğa",
+      "difficulty": "orta",
+      "clue": "Bitkilerin kök saldığı yüzey",
+      "answer": "TOPRAK",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0155",
+      "category": "Düşünce",
+      "difficulty": "orta",
+      "clue": "Öğrenme ve araştırmayla edinilen birikim",
+      "answer": "BİLGİ",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0156",
+      "category": "Düşünce",
+      "difficulty": "orta",
+      "clue": "Düşünme ve anlama yetisi",
+      "answer": "AKIL",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0157",
+      "category": "Düşünce",
+      "difficulty": "orta",
+      "clue": "Bir konu hakkındaki düşünce",
+      "answer": "FİKİR",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0158",
+      "category": "Düşünce",
+      "difficulty": "orta",
+      "clue": "Sorunun karşılığı",
+      "answer": "YANIT",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0159",
+      "category": "Teknoloji",
+      "difficulty": "orta",
+      "clue": "Bilgisayar imlecini yöneten aygıt",
+      "answer": "FARE",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0160",
+      "category": "Teknoloji",
+      "difficulty": "orta",
+      "clue": "Bilgisayara ne yapacağını söyleyen programlar",
+      "answer": "YAZILIM",
+      "answerLength": 7,
+      "source": "original"
+    },
+    {
+      "id": "q0161",
+      "category": "Matematik",
+      "difficulty": "orta",
+      "clue": "Bilinmeyen içeren matematik eşitliği",
+      "answer": "DENKLEM",
+      "answerLength": 7,
+      "source": "original"
+    },
+    {
+      "id": "q0162",
+      "category": "Matematik",
+      "difficulty": "orta",
+      "clue": "İki ışının oluşturduğu açıklık",
+      "answer": "AÇI",
+      "answerLength": 3,
+      "source": "original"
+    },
+    {
+      "id": "q0163",
+      "category": "Matematik",
+      "difficulty": "orta",
+      "clue": "Düzlemde sabit noktaya eşit uzaklıktaki noktalar",
+      "answer": "ÇEMBER",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0164",
+      "category": "Mutfak Ustalığı",
+      "difficulty": "orta",
+      "clue": "Yemek kızartılan mutfak gereci",
+      "answer": "TAVA",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0165",
+      "category": "Mutfak Ustalığı",
+      "difficulty": "orta",
+      "clue": "Yemek pişirmeye yarayan kap",
+      "answer": "TENCERE",
+      "answerLength": 7,
+      "source": "original"
+    },
+    {
+      "id": "q0166",
+      "category": "Mutfak Ustalığı",
+      "difficulty": "orta",
+      "clue": "Tahılların öğütülmesiyle elde edilen toz",
+      "answer": "UN",
+      "answerLength": 2,
+      "source": "original"
+    },
+    {
+      "id": "q0167",
+      "category": "Yönler",
+      "difficulty": "zor",
+      "clue": "Bir yerin kuşbakışı çizimi",
+      "answer": "HARİTA",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0168",
+      "category": "Yönler",
+      "difficulty": "zor",
+      "clue": "Ana yönlerden biri",
+      "answer": "KUZEY",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0169",
+      "category": "Yönler",
+      "difficulty": "zor",
+      "clue": "Kuzeyin karşıtı olan yön",
+      "answer": "GÜNEY",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0170",
+      "category": "Yönler",
+      "difficulty": "zor",
+      "clue": "Güneşin doğduğu yön",
+      "answer": "DOĞU",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0171",
+      "category": "Tarih",
+      "difficulty": "zor",
+      "clue": "Birinden kalan mal veya hak",
+      "answer": "MİRAS",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0172",
+      "category": "Tarih",
+      "difficulty": "zor",
+      "clue": "Tarihte belirli dönem",
+      "answer": "ÇAĞ",
+      "answerLength": 3,
+      "source": "original"
+    },
+    {
+      "id": "q0173",
+      "category": "İnsan Vücudu",
+      "difficulty": "zor",
+      "clue": "Sinir sisteminin yönetim merkezi",
+      "answer": "BEYİN",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0174",
+      "category": "İnsan Vücudu",
+      "difficulty": "zor",
+      "clue": "İskeleti oluşturan sert doku",
+      "answer": "KEMİK",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0175",
+      "category": "İnsan Vücudu",
+      "difficulty": "zor",
+      "clue": "Damar içinde dolaşan yaşamsal sıvı",
+      "answer": "KAN",
+      "answerLength": 3,
+      "source": "original"
+    },
+    {
+      "id": "q0176",
+      "category": "Fizik",
+      "difficulty": "zor",
+      "clue": "İş yapabilme kapasitesi",
+      "answer": "ENERJİ",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0177",
+      "category": "Fizik",
+      "difficulty": "zor",
+      "clue": "Katının ısı alarak sıvıya dönüşmesi",
+      "answer": "ERİME",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0178",
+      "category": "Fizik",
+      "difficulty": "zor",
+      "clue": "Görmeyi sağlayan enerji biçimi",
+      "answer": "IŞIK",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0179",
+      "category": "Fizik",
+      "difficulty": "zor",
+      "clue": "Sıcaklıkla ilgili enerji aktarımı",
+      "answer": "ISI",
+      "answerLength": 3,
+      "source": "original"
+    },
+    {
+      "id": "q0180",
+      "category": "Ulaşım Yapıları",
+      "difficulty": "zor",
+      "clue": "İki yakayı veya yolu birleştiren yapı",
+      "answer": "KÖPRÜ",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0181",
+      "category": "Ulaşım Yapıları",
+      "difficulty": "zor",
+      "clue": "Dağın veya yerin altından geçen yol",
+      "answer": "TÜNEL",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0182",
+      "category": "Ulaşım Yapıları",
+      "difficulty": "zor",
+      "clue": "Ulaşımı sağlayan geçit",
+      "answer": "YOL",
+      "answerLength": 3,
+      "source": "original"
+    },
+    {
+      "id": "q0183",
+      "category": "Ulaşım Yapıları",
+      "difficulty": "zor",
+      "clue": "Trenlerin durduğu yer",
+      "answer": "İSTASYON",
+      "answerLength": 8,
+      "source": "original"
+    },
+    {
+      "id": "q0184",
+      "category": "Sinema",
+      "difficulty": "zor",
+      "clue": "Filmlerin gösterildiği sanat ve salon",
+      "answer": "SİNEMA",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0185",
+      "category": "Sinema",
+      "difficulty": "zor",
+      "clue": "Bir rolü canlandıran sanatçı",
+      "answer": "OYUNCU",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0186",
+      "category": "Sinema",
+      "difficulty": "zor",
+      "clue": "Filmin sanatsal üretimini yöneten kişi",
+      "answer": "YÖNETMEN",
+      "answerLength": 8,
+      "source": "original"
+    },
+    {
+      "id": "q0187",
+      "category": "Sinema",
+      "difficulty": "zor",
+      "clue": "Sahnede veya salonda örtü",
+      "answer": "PERDE",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0188",
+      "category": "Sinema",
+      "difficulty": "zor",
+      "clue": "Hareketli görüntülerden oluşan eser",
+      "answer": "FİLM",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0189",
+      "category": "Hukuk",
+      "difficulty": "zor",
+      "clue": "Mahkemede karar veren yargıç",
+      "answer": "HAKİM",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0190",
+      "category": "İçecekler",
+      "difficulty": "zor",
+      "clue": "Kavrulmuş çekirdekten yapılan içecek",
+      "answer": "KAHVE",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0191",
+      "category": "İçecekler",
+      "difficulty": "zor",
+      "clue": "Kakao çekirdeğinden hazırlanan sıcak içecek",
+      "answer": "KAKAO",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0192",
+      "category": "İçecekler",
+      "difficulty": "zor",
+      "clue": "Un ve suyla yapılan temel yiyecek",
+      "answer": "EKMEK",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0193",
+      "category": "Yeryüzü",
+      "difficulty": "zor",
+      "clue": "Yatağında akan büyük su",
+      "answer": "NEHİR",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0194",
+      "category": "Yeryüzü",
+      "difficulty": "zor",
+      "clue": "Dağdan alçak doğal yükselti",
+      "answer": "TEPE",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0195",
+      "category": "Yeryüzü",
+      "difficulty": "zor",
+      "clue": "Geniş ve düz tarım alanı",
+      "answer": "OVA",
+      "answerLength": 3,
+      "source": "original"
+    },
+    {
+      "id": "q0196",
+      "category": "Duyular",
+      "difficulty": "zor",
+      "clue": "Işığın engellenmesiyle oluşan karanlık alan",
+      "answer": "GÖLGE",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0197",
+      "category": "Duyular",
+      "difficulty": "zor",
+      "clue": "Işığın gözde oluşturduğu algı",
+      "answer": "RENK",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0198",
+      "category": "Duyular",
+      "difficulty": "zor",
+      "clue": "Koku alma duyusuyla algılanan özellik",
+      "answer": "KOKU",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0199",
+      "category": "Duyular",
+      "difficulty": "zor",
+      "clue": "Görme, işitme ve tatma gibi algılama yetisi",
+      "answer": "DUYU",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0200",
+      "category": "Duyular",
+      "difficulty": "zor",
+      "clue": "Titreşimlerin işitilebilir hâli",
+      "answer": "SES",
+      "answerLength": 3,
+      "source": "original"
+    },
+    {
+      "id": "q0201",
+      "category": "Giyim",
+      "difficulty": "kolay",
+      "clue": "Düğmeli üst giysi",
+      "answer": "GÖMLEK",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0202",
+      "category": "Giyim",
+      "difficulty": "kolay",
+      "clue": "Soğuk havada giyilen uzun dış giysi",
+      "answer": "PARDÖSÜ",
+      "answerLength": 7,
+      "source": "original"
+    },
+    {
+      "id": "q0203",
+      "category": "Giyim",
+      "difficulty": "kolay",
+      "clue": "Üst bedene giyilen dış giysi",
+      "answer": "CEKET",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0204",
+      "category": "Giyim",
+      "difficulty": "kolay",
+      "clue": "Belden aşağı giyilen giysi",
+      "answer": "ETEK",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0205",
+      "category": "Giyim",
+      "difficulty": "kolay",
+      "clue": "Ayağa giyilen giysi",
+      "answer": "ÇORAP",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0206",
+      "category": "Renkler",
+      "difficulty": "kolay",
+      "clue": "Domatesin olgun hâlinde görülen renk",
+      "answer": "KIRMIZI",
+      "answerLength": 7,
+      "source": "original"
+    },
+    {
+      "id": "q0207",
+      "category": "Renkler",
+      "difficulty": "kolay",
+      "clue": "Limonun belirgin rengi",
+      "answer": "SARI",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0208",
+      "category": "Renkler",
+      "difficulty": "kolay",
+      "clue": "Açık gökyüzünün rengi",
+      "answer": "MAVİ",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0209",
+      "category": "Renkler",
+      "difficulty": "kolay",
+      "clue": "Karın rengi",
+      "answer": "BEYAZ",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0210",
+      "category": "Renkler",
+      "difficulty": "kolay",
+      "clue": "Kırmızı ile mavinin karışımı",
+      "answer": "MOR",
+      "answerLength": 3,
+      "source": "original"
+    },
+    {
+      "id": "q0211",
+      "category": "Mutfak Araçları",
+      "difficulty": "kolay",
+      "clue": "Yemeğin servis edildiği kap",
+      "answer": "TABAK",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0212",
+      "category": "Mutfak Araçları",
+      "difficulty": "kolay",
+      "clue": "Yemek yemede kullanılan dişli araç",
+      "answer": "ÇATAL",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0213",
+      "category": "Mutfak Araçları",
+      "difficulty": "kolay",
+      "clue": "Su içilen kap",
+      "answer": "BARDAK",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0214",
+      "category": "Okul Yaşamı",
+      "difficulty": "kolay",
+      "clue": "Belirli bir konuda eğitim verilen program",
+      "answer": "KURS",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0215",
+      "category": "Okul Yaşamı",
+      "difficulty": "kolay",
+      "clue": "Öğretmenin yazı yazdığı yüzey",
+      "answer": "TAHTA",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0216",
+      "category": "Okul Yaşamı",
+      "difficulty": "kolay",
+      "clue": "Not tutulan yapraklı araç",
+      "answer": "DEFTER",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0217",
+      "category": "Okul Yaşamı",
+      "difficulty": "kolay",
+      "clue": "Eğitim alan kişi",
+      "answer": "ÖĞRENCİ",
+      "answerLength": 7,
+      "source": "original"
+    },
+    {
+      "id": "q0218",
+      "category": "Meslekler",
+      "difficulty": "kolay",
+      "clue": "Yemek hazırlayan meslek sahibi",
+      "answer": "AŞÇI",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0219",
+      "category": "Meslekler",
+      "difficulty": "kolay",
+      "clue": "Taşıt kullanan meslek sahibi",
+      "answer": "ŞOFÖR",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0220",
+      "category": "Meslekler",
+      "difficulty": "kolay",
+      "clue": "Kamu güvenliğini sağlayan görevli",
+      "answer": "POLİS",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0221",
+      "category": "Meslekler",
+      "difficulty": "kolay",
+      "clue": "Toprağı işleyerek üretim yapan kişi",
+      "answer": "ÇİFTÇİ",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0222",
+      "category": "Spor Dalları",
+      "difficulty": "kolay",
+      "clue": "Raketle oynanan spor",
+      "answer": "TENİS",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0223",
+      "category": "Spor Dalları",
+      "difficulty": "kolay",
+      "clue": "Duruş ve nefes egzersizlerine dayalı etkinlik",
+      "answer": "YOGA",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0224",
+      "category": "Spor Dalları",
+      "difficulty": "kolay",
+      "clue": "Hızlı adımlarla yapılan spor",
+      "answer": "KOŞU",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0225",
+      "category": "Spor Dalları",
+      "difficulty": "kolay",
+      "clue": "İki kişinin güçle mücadele ettiği spor",
+      "answer": "GÜREŞ",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0226",
+      "category": "Spor Dalları",
+      "difficulty": "kolay",
+      "clue": "Eldivenle yapılan dövüş sporu",
+      "answer": "BOKS",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0227",
+      "category": "Ev Bölümleri",
+      "difficulty": "kolay",
+      "clue": "Pencerede kullanılan saydam malzeme",
+      "answer": "CAM",
+      "answerLength": 3,
+      "source": "original"
+    },
+    {
+      "id": "q0228",
+      "category": "Ev Bölümleri",
+      "difficulty": "kolay",
+      "clue": "Bir yapının dikey bölmesi",
+      "answer": "DUVAR",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0229",
+      "category": "Ev Bölümleri",
+      "difficulty": "kolay",
+      "clue": "Odanın üst yüzeyi",
+      "answer": "TAVAN",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0230",
+      "category": "Ev Bölümleri",
+      "difficulty": "kolay",
+      "clue": "Evin bölümlerinden biri",
+      "answer": "ODA",
+      "answerLength": 3,
+      "source": "original"
+    },
+    {
+      "id": "q0231",
+      "category": "Ağaçlar",
+      "difficulty": "kolay",
+      "clue": "Ağacın gövdeden ayrılan kolu",
+      "answer": "DAL",
+      "answerLength": 3,
+      "source": "original"
+    },
+    {
+      "id": "q0232",
+      "category": "Ağaçlar",
+      "difficulty": "kolay",
+      "clue": "Bitkinin fotosentez yapan organı",
+      "answer": "YAPRAK",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0233",
+      "category": "Ağaçlar",
+      "difficulty": "kolay",
+      "clue": "İğne yapraklı bir ağaç türü",
+      "answer": "ÇAM",
+      "answerLength": 3,
+      "source": "original"
+    },
+    {
+      "id": "q0234",
+      "category": "Ağaçlar",
+      "difficulty": "kolay",
+      "clue": "Uzun boylu bir ağaç türü",
+      "answer": "KAVAK",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0235",
+      "category": "Hava Olayları",
+      "difficulty": "kolay",
+      "clue": "Havanın yatay yönde hareketi",
+      "answer": "RÜZGAR",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0236",
+      "category": "Hava Olayları",
+      "difficulty": "kolay",
+      "clue": "Atmosferden yeryüzüne düşen su",
+      "answer": "YAĞIŞ",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0237",
+      "category": "Hava Olayları",
+      "difficulty": "kolay",
+      "clue": "Yere yakın yoğun su buharı",
+      "answer": "SİS",
+      "answerLength": 3,
+      "source": "original"
+    },
+    {
+      "id": "q0238",
+      "category": "Hava Olayları",
+      "difficulty": "kolay",
+      "clue": "Yüksek ısıya sahip olma durumu",
+      "answer": "SICAK",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0239",
+      "category": "Hava Olayları",
+      "difficulty": "kolay",
+      "clue": "Düşük sıcaklık durumu",
+      "answer": "SOĞUK",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0240",
+      "category": "Çalgılar",
+      "difficulty": "kolay",
+      "clue": "Yayla çalınan telli çalgı",
+      "answer": "KEMAN",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0241",
+      "category": "Çalgılar",
+      "difficulty": "kolay",
+      "clue": "Vurmalı çalgı",
+      "answer": "DAVUL",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0242",
+      "category": "İletişim",
+      "difficulty": "orta",
+      "clue": "İletilmek istenen kısa bilgi",
+      "answer": "MESAJ",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0243",
+      "category": "İletişim",
+      "difficulty": "orta",
+      "clue": "Uzaktan sesli iletişim aracı",
+      "answer": "TELEFON",
+      "answerLength": 7,
+      "source": "original"
+    },
+    {
+      "id": "q0244",
+      "category": "İletişim",
+      "difficulty": "orta",
+      "clue": "Elektronik mektup",
+      "answer": "EPOSTA",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0245",
+      "category": "İletişim",
+      "difficulty": "orta",
+      "clue": "Yazılı ileti gönderisi",
+      "answer": "MEKTUP",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0246",
+      "category": "İletişim",
+      "difficulty": "orta",
+      "clue": "Telefonla iletişim kurma eylemi",
+      "answer": "ARAMA",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0247",
+      "category": "Sağlık Terimleri",
+      "difficulty": "orta",
+      "clue": "Kalp atışının damarda hissedilen ritmi",
+      "answer": "NABIZ",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0248",
+      "category": "Sağlık Terimleri",
+      "difficulty": "orta",
+      "clue": "Vücut sıcaklığının yükselmesi",
+      "answer": "ATEŞ",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0249",
+      "category": "Sağlık Terimleri",
+      "difficulty": "orta",
+      "clue": "Bedende hissedilen rahatsızlık",
+      "answer": "AĞRI",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0250",
+      "category": "Sağlık Terimleri",
+      "difficulty": "orta",
+      "clue": "Sağlık kontrolü için yapılan inceleme",
+      "answer": "MUAYENE",
+      "answerLength": 7,
+      "source": "original"
+    },
+    {
+      "id": "q0251",
+      "category": "Denizcilik",
+      "difficulty": "orta",
+      "clue": "Geminin üzerinde yürünülen açık bölümü",
+      "answer": "GÜVERTE",
+      "answerLength": 7,
+      "source": "original"
+    },
+    {
+      "id": "q0252",
+      "category": "Denizcilik",
+      "difficulty": "orta",
+      "clue": "Rüzgârla dolarak tekneyi ilerleten bez",
+      "answer": "YELKEN",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0253",
+      "category": "Denizcilik",
+      "difficulty": "orta",
+      "clue": "Gemiyi yöneten kişi",
+      "answer": "KAPTAN",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0254",
+      "category": "Denizcilik",
+      "difficulty": "orta",
+      "clue": "Geminin yönünü değiştiren düzenek",
+      "answer": "DÜMEN",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0255",
+      "category": "Maddenin Yapısı",
+      "difficulty": "orta",
+      "clue": "Kütlesi ve hacmi olan şey",
+      "answer": "MADDE",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0256",
+      "category": "Maddenin Yapısı",
+      "difficulty": "orta",
+      "clue": "Maddenin değişmeyen miktarı",
+      "answer": "KÜTLE",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0257",
+      "category": "Maddenin Yapısı",
+      "difficulty": "orta",
+      "clue": "Proton sayısı aynı nötron sayısı farklı atom türü",
+      "answer": "İZOTOP",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0258",
+      "category": "Görsel Sanatlar",
+      "difficulty": "orta",
+      "clue": "Yaratıcılığın estetik biçimde ifadesi",
+      "answer": "SANAT",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0259",
+      "category": "Görsel Sanatlar",
+      "difficulty": "orta",
+      "clue": "Üç boyutlu sanat eseri",
+      "answer": "HEYKEL",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0260",
+      "category": "Görsel Sanatlar",
+      "difficulty": "orta",
+      "clue": "Sanat eserlerinin topluca sunulduğu etkinlik",
+      "answer": "SERGİ",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0261",
+      "category": "Görsel Sanatlar",
+      "difficulty": "orta",
+      "clue": "Üzerine resim yapılan bez yüzey",
+      "answer": "TUVAL",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0262",
+      "category": "Zaman Ölçüleri",
+      "difficulty": "orta",
+      "clue": "Dakikanın altmışta biri",
+      "answer": "SANİYE",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0263",
+      "category": "Zaman Ölçüleri",
+      "difficulty": "orta",
+      "clue": "Altmış saniyelik zaman birimi",
+      "answer": "DAKİKA",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0264",
+      "category": "Zaman Ölçüleri",
+      "difficulty": "orta",
+      "clue": "Bir işin devam ettiği zaman",
+      "answer": "SÜRE",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0265",
+      "category": "Kent Yaşamı",
+      "difficulty": "orta",
+      "clue": "Şehirdeki geniş ana yol",
+      "answer": "CADDE",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0266",
+      "category": "Kent Yaşamı",
+      "difficulty": "orta",
+      "clue": "Binalar arasındaki daha dar yol",
+      "answer": "SOKAK",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0267",
+      "category": "Kent Yaşamı",
+      "difficulty": "orta",
+      "clue": "Şehirdeki geniş açık alan",
+      "answer": "MEYDAN",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0268",
+      "category": "Kent Yaşamı",
+      "difficulty": "orta",
+      "clue": "Halkın dinlenmesi için ayrılan yeşil alan",
+      "answer": "PARK",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0269",
+      "category": "Finans",
+      "difficulty": "orta",
+      "clue": "Alışverişte kullanılan değişim aracı",
+      "answer": "PARA",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0270",
+      "category": "Finans",
+      "difficulty": "orta",
+      "clue": "Geri ödenmek üzere alınan finansman",
+      "answer": "KREDİ",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0271",
+      "category": "Finans",
+      "difficulty": "orta",
+      "clue": "Geri verilmesi gereken para",
+      "answer": "BORÇ",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0272",
+      "category": "Finans",
+      "difficulty": "orta",
+      "clue": "Paranın kullanım bedeli",
+      "answer": "FAİZ",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0273",
+      "category": "Finans",
+      "difficulty": "orta",
+      "clue": "Gelir ve gider kaydı veya banka hesabı",
+      "answer": "HESAP",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0274",
+      "category": "Tarım",
+      "difficulty": "orta",
+      "clue": "Tarım yapılan geniş arazi",
+      "answer": "TARLA",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0275",
+      "category": "Tarım",
+      "difficulty": "orta",
+      "clue": "Olgunlaşan ürünün toplanması",
+      "answer": "HASAT",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0276",
+      "category": "Tarım",
+      "difficulty": "orta",
+      "clue": "Toprağa kontrollü su verme işlemi",
+      "answer": "SULAMA",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0277",
+      "category": "Hukuk",
+      "difficulty": "orta",
+      "clue": "Mahkemeye taşınan hukuki uyuşmazlık",
+      "answer": "DAVA",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0278",
+      "category": "Hukuk",
+      "difficulty": "orta",
+      "clue": "Kurala aykırılığın hukuki karşılığı",
+      "answer": "CEZA",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0279",
+      "category": "Hukuk",
+      "difficulty": "orta",
+      "clue": "Kamu adına soruşturma ve iddia görevini yürüten kişi",
+      "answer": "SAVCI",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0280",
+      "category": "Astronomi",
+      "difficulty": "zor",
+      "clue": "Yıldız, gaz ve tozdan oluşan büyük sistem",
+      "answer": "GALAKSİ",
+      "answerLength": 7,
+      "source": "original"
+    },
+    {
+      "id": "q0281",
+      "category": "Astronomi",
+      "difficulty": "zor",
+      "clue": "Bir gök cisminin izlediği yol",
+      "answer": "YÖRÜNGE",
+      "answerLength": 7,
+      "source": "original"
+    },
+    {
+      "id": "q0282",
+      "category": "Astronomi",
+      "difficulty": "zor",
+      "clue": "Dünya atmosferinin ötesindeki geniş boşluk",
+      "answer": "UZAY",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0283",
+      "category": "Jeoloji",
+      "difficulty": "zor",
+      "clue": "Minerallerden oluşan doğal katı kütle",
+      "answer": "KAYAÇ",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0284",
+      "category": "Jeoloji",
+      "difficulty": "zor",
+      "clue": "Doğada bulunan belirli kimyasal yapılı madde",
+      "answer": "MİNERAL",
+      "answerLength": 7,
+      "source": "original"
+    },
+    {
+      "id": "q0285",
+      "category": "Jeoloji",
+      "difficulty": "zor",
+      "clue": "Yer kabuğundaki kırık ve hareket düzlemi",
+      "answer": "FAY",
+      "answerLength": 3,
+      "source": "original"
+    },
+    {
+      "id": "q0286",
+      "category": "Jeoloji",
+      "difficulty": "zor",
+      "clue": "Yer altındaki erimiş kayaç karışımı",
+      "answer": "MAGMA",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0287",
+      "category": "Jeoloji",
+      "difficulty": "zor",
+      "clue": "Üst üste duran tabakalardan her biri",
+      "answer": "KATMAN",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0288",
+      "category": "Matematik Kavramları",
+      "difficulty": "zor",
+      "clue": "Değişken ve katsayılardan oluşan cebirsel ifade",
+      "answer": "POLİNOM",
+      "answerLength": 7,
+      "source": "original"
+    },
+    {
+      "id": "q0289",
+      "category": "Matematik Kavramları",
+      "difficulty": "zor",
+      "clue": "Her girdiye tek çıktı eşleyen bağıntı",
+      "answer": "FONKSİYON",
+      "answerLength": 9,
+      "source": "original"
+    },
+    {
+      "id": "q0290",
+      "category": "Matematik Kavramları",
+      "difficulty": "zor",
+      "clue": "Ortak özellikli nesnelerin matematiksel topluluğu",
+      "answer": "KÜMELER",
+      "answerLength": 7,
+      "source": "original"
+    },
+    {
+      "id": "q0291",
+      "category": "Matematik Kavramları",
+      "difficulty": "zor",
+      "clue": "Sayılar üzerinde uygulanan matematiksel adım",
+      "answer": "İŞLEM",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0292",
+      "category": "Matematik Kavramları",
+      "difficulty": "zor",
+      "clue": "Bir işlemin ulaştığı nihai değer",
+      "answer": "SONUÇ",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0293",
+      "category": "Dijital Dünya",
+      "difficulty": "zor",
+      "clue": "Bir sistemi veya ürünü kullanan kişi",
+      "answer": "KULLANICI",
+      "answerLength": 9,
+      "source": "original"
+    },
+    {
+      "id": "q0294",
+      "category": "Dijital Dünya",
+      "difficulty": "zor",
+      "clue": "Birbirine bağlı iletişim sistemleri",
+      "answer": "AĞLAR",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0295",
+      "category": "Dijital Dünya",
+      "difficulty": "zor",
+      "clue": "Bilgisayara komut yazma süreci",
+      "answer": "KODLAMA",
+      "answerLength": 7,
+      "source": "original"
+    },
+    {
+      "id": "q0296",
+      "category": "Dil Bilgisi",
+      "difficulty": "zor",
+      "clue": "Anlam taşıyan dil birimi",
+      "answer": "SÖZCÜK",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0297",
+      "category": "Dil Bilgisi",
+      "difficulty": "zor",
+      "clue": "Bir sözcüğe dil bilgisel parça katma",
+      "answer": "EKLEME",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0298",
+      "category": "Dil Bilgisi",
+      "difficulty": "zor",
+      "clue": "Tek solukta söylenen ses birimi",
+      "answer": "HECE",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0299",
+      "category": "Dil Bilgisi",
+      "difficulty": "zor",
+      "clue": "Ünlü harfleri niteleyen terim",
+      "answer": "SESLİ",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0300",
+      "category": "Dil Bilgisi",
+      "difficulty": "zor",
+      "clue": "Tek başına hece kuramayan harf türü",
+      "answer": "ÜNSÜZ",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0301",
+      "category": "Edebiyat Terimleri",
+      "difficulty": "zor",
+      "clue": "Olayların sözlü veya yazılı aktarımı",
+      "answer": "ANLATI",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0302",
+      "category": "Edebiyat Terimleri",
+      "difficulty": "zor",
+      "clue": "Eserdeki kişi veya kişilik özelliği",
+      "answer": "KARAKTER",
+      "answerLength": 8,
+      "source": "original"
+    },
+    {
+      "id": "q0303",
+      "category": "Edebiyat Terimleri",
+      "difficulty": "zor",
+      "clue": "Olayların tasarlanıp düzenlenmesi",
+      "answer": "KURGU",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0304",
+      "category": "Edebiyat Terimleri",
+      "difficulty": "zor",
+      "clue": "Bir varlığı ayrıntılarıyla anlatma",
+      "answer": "BETİMLEME",
+      "answerLength": 9,
+      "source": "original"
+    },
+    {
+      "id": "q0305",
+      "category": "Edebiyat Terimleri",
+      "difficulty": "zor",
+      "clue": "Yazarın kendine özgü anlatım biçimi",
+      "answer": "ÜSLUP",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0306",
+      "category": "Ekoloji",
+      "difficulty": "zor",
+      "clue": "Canlılar ve çevrelerinin oluşturduğu bütün",
+      "answer": "EKOSİSTEM",
+      "answerLength": 9,
+      "source": "original"
+    },
+    {
+      "id": "q0307",
+      "category": "Ekoloji",
+      "difficulty": "zor",
+      "clue": "Bir bölgedeki canlı türlerinin çeşitliliği",
+      "answer": "BİYOÇEŞİT",
+      "answerLength": 9,
+      "source": "original"
+    },
+    {
+      "id": "q0308",
+      "category": "Ekoloji",
+      "difficulty": "zor",
+      "clue": "Bir canlının doğal yaşam alanı",
+      "answer": "HABİTAT",
+      "answerLength": 7,
+      "source": "original"
+    },
+    {
+      "id": "q0309",
+      "category": "Ekoloji",
+      "difficulty": "zor",
+      "clue": "Benzer özellikli canlı grupları",
+      "answer": "TÜRLER",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0310",
+      "category": "Ekoloji",
+      "difficulty": "zor",
+      "clue": "Canlıların enerji ve yapı için kullandığı madde",
+      "answer": "BESİN",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0311",
+      "category": "Anatomi",
+      "difficulty": "zor",
+      "clue": "Kanı taşıyan boru biçimli yapı",
+      "answer": "DAMAR",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0312",
+      "category": "Anatomi",
+      "difficulty": "zor",
+      "clue": "Hareketi sağlayan kas dokuları",
+      "answer": "KASLAR",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0313",
+      "category": "Anatomi",
+      "difficulty": "zor",
+      "clue": "Belirli görevi olan vücut yapısı",
+      "answer": "ORGAN",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0314",
+      "category": "Anatomi",
+      "difficulty": "zor",
+      "clue": "Uyarıları taşıyan sinir sistemi yapısı",
+      "answer": "SİNİR",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0315",
+      "category": "Anatomi",
+      "difficulty": "zor",
+      "clue": "Benzer hücrelerin oluşturduğu yapı",
+      "answer": "DOKU",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0316",
+      "category": "Felsefe",
+      "difficulty": "zor",
+      "clue": "Var olan her şeyin genel adı",
+      "answer": "VARLIK",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0317",
+      "category": "Felsefe",
+      "difficulty": "zor",
+      "clue": "Kişinin kendisinin ve çevresinin farkında olması",
+      "answer": "BİLİNÇ",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0318",
+      "category": "Felsefe",
+      "difficulty": "zor",
+      "clue": "Ahlaki ilkeleri inceleyen alan",
+      "answer": "ETİK",
+      "answerLength": 4,
+      "source": "original"
+    },
+    {
+      "id": "q0319",
+      "category": "Felsefe",
+      "difficulty": "zor",
+      "clue": "Toplumda benimsenen davranış kuralları",
+      "answer": "AHLAK",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0320",
+      "category": "Felsefe",
+      "difficulty": "zor",
+      "clue": "Zihinde oluşan fikir veya kavram",
+      "answer": "DÜŞÜNCE",
+      "answerLength": 7,
+      "source": "original"
+    },
+    {
+      "id": "q0321",
+      "category": "Ekonomi",
+      "difficulty": "zor",
+      "clue": "Genel fiyat düzeyinin sürekli yükselmesi",
+      "answer": "ENFLASYON",
+      "answerLength": 9,
+      "source": "original"
+    },
+    {
+      "id": "q0322",
+      "category": "Ekonomi",
+      "difficulty": "zor",
+      "clue": "Çalışma çağındaki kişilerin işte bulunması",
+      "answer": "İSTİHDAM",
+      "answerLength": 8,
+      "source": "original"
+    },
+    {
+      "id": "q0323",
+      "category": "Ekonomi",
+      "difficulty": "zor",
+      "clue": "Gelir ve gider planı",
+      "answer": "BÜTÇE",
+      "answerLength": 5,
+      "source": "original"
+    },
+    {
+      "id": "q0324",
+      "category": "Ekonomi",
+      "difficulty": "zor",
+      "clue": "Alıcı ve satıcıların buluştuğu ekonomik ortam",
+      "answer": "PİYASA",
+      "answerLength": 6,
+      "source": "original"
+    },
+    {
+      "id": "q0325",
+      "category": "Ekonomi",
+      "difficulty": "zor",
+      "clue": "Kamu giderleri için alınan zorunlu ödeme",
+      "answer": "VERGİ",
+      "answerLength": 5,
       "source": "original"
     }
   ]
