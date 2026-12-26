@@ -1,4 +1,4 @@
-const CACHE='cengel-plus-v80';
+const CACHE='cengel-plus-v81';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-180.png','./apple-touch-icon.png','./icon-192.png','./icon-512.png','./data/question-bank.v1.json'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES))));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('cengel-plus-')&&key!==CACHE).map(key=>caches.delete(key))))));
