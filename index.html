@@ -11,8 +11,8 @@
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <title>KELİMECE · Türkçe Çengel Bulmaca</title>
 <style>
-:root{--bg:#f3f5f2;--surface:#fff;--surface2:#e8eeeb;--ink:#172321;--muted:#65736f;--line:#d4dfda;--accent:#087f70;--accent2:#d5f5ed;--clue:#dbeafe;--clueink:#1e3a8a;--locked:#dcfce7;--lockedink:#14532d;--selected:#fff0c2;--error:#fee2e2;--shadow:0 8px 26px #102b2414}
-[data-theme=dark]{--bg:#101715;--surface:#19221f;--surface2:#25312c;--ink:#e9f2ee;--muted:#a3b2ab;--line:#34443d;--accent:#36c9ad;--accent2:#17483e;--clue:#1c3150;--clueink:#c9ddff;--locked:#123d27;--lockedink:#a8f0be;--selected:#554019;--error:#4b2020;--shadow:0 8px 26px #0005}
+:root{--bg:#f3f5f2;--surface:#fff;--surface2:#e8eeeb;--ink:#172321;--muted:#65736f;--line:#d4dfda;--accent:#087f70;--accent2:#d5f5ed;--clue:#0f766e;--clueink:#ffffff;--locked:#dcfce7;--lockedink:#14532d;--selected:#fff0c2;--error:#fee2e2;--shadow:0 8px 26px #102b2414}
+[data-theme=dark]{--bg:#101715;--surface:#19221f;--surface2:#25312c;--ink:#e9f2ee;--muted:#a3b2ab;--line:#34443d;--accent:#36c9ad;--accent2:#17483e;--clue:#145a50;--clueink:#dcfff6;--locked:#123d27;--lockedink:#a8f0be;--selected:#554019;--error:#4b2020;--shadow:0 8px 26px #0005}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overscroll-behavior:none}
 body{min-height:100%;overflow:hidden}
@@ -1442,7 +1442,11 @@ function generateLayout(level){
   const firstStart=Math.max(1,Math.floor((n-first.answer.length)/2));
   function put(w,r,c,dir){
    w.r=r;w.c=c;w.dir=dir;
-   cellsFor(w).forEach(([rr,cc],i)=>{const cell=cells[rr][cc];cell.answer=Array.from(w.answer)[i];cell.words.push(w.id);if(!cell.dirs.includes(dir))cell.dirs.push(dir)});
+   const clueR=dir==="H"?r:r-1,clueC=dir==="H"?c-1:c;
+   const clueCell=cells[clueR][clueC];
+   if(clueCell.answer)throw new Error("İpucu hücresi harf hücresiyle çakıştı.");
+   cellsFor(w).forEach(([rr,cc],i)=>{const cell=cells[rr][cc];if(cell.clues.length)throw new Error("Kelime ipucu hücresini işgal edemez.");cell.answer=Array.from(w.answer)[i];cell.words.push(w.id);if(!cell.dirs.includes(dir))cell.dirs.push(dir)});
+   clueCell.clues.push({id:w.id,arrow:dir==="H"?"→":"↓",text:w.clue});
    placed.push(w);
   }
   put(first,firstDir==="H"?firstStart:firstStart,firstDir==="H"?firstStart:firstStart,firstDir);
@@ -1453,9 +1457,11 @@ function generateLayout(level){
     let crossings=0,valid=true;
     for(let i=0;i<w.answer.length;i++){
      const rr=r+(dir==="V"?i:0),cc=c+(dir==="H"?i:0),cell=cells[rr][cc];
-     if(cell.answer&&(cell.answer!==w.answer[i]||cell.dirs.includes(dir))){valid=false;break}
+     if(cell.clues.length||(cell.answer&&(cell.answer!==w.answer[i]||cell.dirs.includes(dir)))){valid=false;break}
      if(cell.answer)crossings++;
     }
+    const clueR=dir==="H"?r:r-1,clueC=dir==="H"?c-1:c;
+    if(valid&&cells[clueR][clueC].answer)valid=false;
     if(valid&&crossings)out.push({r,c,dir,crossings,distance:Math.abs(r-n/2)+Math.abs(c-n/2)});
    }
    return out;
@@ -1475,7 +1481,9 @@ function generateLayout(level){
     for(let r=0;r<n;r++)for(let c=0;c<n;c++)for(const dir of ["H","V"]){
      if((dir==="H"&&c+w.answer.length>n)||(dir==="V"&&r+w.answer.length>n)||(dir==="H"&&c===0)||(dir==="V"&&r===0))continue;
      let valid=true;
-     for(let i=0;i<w.answer.length;i++){const rr=r+(dir==="V"?i:0),cc=c+(dir==="H"?i:0);if(cells[rr][cc].answer){valid=false;break}}
+     for(let i=0;i<w.answer.length;i++){const rr=r+(dir==="V"?i:0),cc=c+(dir==="H"?i:0);if(cells[rr][cc].answer||cells[rr][cc].clues.length){valid=false;break}}
+     const clueR=dir==="H"?r:r-1,clueC=dir==="H"?c-1:c;
+     if(valid&&cells[clueR][clueC].answer)valid=false;
      if(valid)free.push({r,c,dir});
     }
     if(!free.length)break;
@@ -1497,7 +1505,12 @@ function generateLayout(level){
  }
  if(!best)throw new Error("Bulmaca yerleşemedi.");
  const cells=best.cells,placed=best.words;
- for(const w of placed){const r=w.dir==="H"?w.r:w.r-1,c=w.dir==="H"?w.c-1:w.c;if(r>=0&&c>=0&&r<n&&c<n)cells[r][c].clues.push({id:w.id,arrow:w.dir==="H"?"→":"↓",text:w.clue});}
+ // Every clue is reserved before other words are placed, so arrows never point
+ // from an ordinary empty cell and clue text can never be hidden by a letter.
+ for(const w of placed){
+  const r=w.dir==="H"?w.r:w.r-1,c=w.dir==="H"?w.c-1:w.c;
+  if(r<0||c<0||r>=n||c>=n||cells[r][c].answer||!cells[r][c].clues.some(q=>q.id===w.id))throw new Error("İpucu yerleşimi doğrulanamadı: "+w.id);
+ }
  return {cells,words:placed};
 }
 function build(level){current=level;const built=generateLayout(level);board=built.cells;current.words=built.words;const first=current.words[0];selected={r:first.r,c:first.c,dir:first.dir};}
